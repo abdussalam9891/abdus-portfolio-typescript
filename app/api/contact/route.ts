@@ -5,11 +5,14 @@ import { CONTACT } from "@/lib/contact";
 interface ContactPayload {
   firstName: string;
   lastName: string;
+  phone?: string;
   email: string;
   message: string;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DIGIT_RE = /\d/;
+const PHONE_RE = /^\+?[\d\s()-]{6,20}$/;
 
 function isContactPayload(body: unknown): body is ContactPayload {
   if (typeof body !== "object" || body === null) return false;
@@ -17,6 +20,7 @@ function isContactPayload(body: unknown): body is ContactPayload {
   return (
     typeof b.firstName === "string" &&
     typeof b.lastName === "string" &&
+    (b.phone === undefined || typeof b.phone === "string") &&
     typeof b.email === "string" &&
     typeof b.message === "string"
   );
@@ -31,11 +35,18 @@ export async function POST(request: Request) {
 
   const firstName = body.firstName.trim();
   const lastName = body.lastName.trim();
+  const phone = (body.phone ?? "").trim();
   const email = body.email.trim();
   const message = body.message.trim();
 
   if (!firstName || !email || !message) {
     return NextResponse.json({ error: "Name, email, and message are required." }, { status: 400 });
+  }
+  if (DIGIT_RE.test(firstName) || DIGIT_RE.test(lastName)) {
+    return NextResponse.json({ error: "Names can't contain numbers." }, { status: 400 });
+  }
+  if (phone && !PHONE_RE.test(phone)) {
+    return NextResponse.json({ error: "That phone number doesn't look right." }, { status: 400 });
   }
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json({ error: "That email address doesn't look right." }, { status: 400 });
@@ -55,7 +66,7 @@ export async function POST(request: Request) {
     to: CONTACT.email,
     replyTo: email,
     subject: `New message from ${fullName}`,
-    text: `From: ${fullName} <${email}>\n\n${message}`,
+    text: `From: ${fullName} <${email}>${phone ? `\nPhone: ${phone}` : ""}\n\n${message}`,
   });
 
   if (error) {

@@ -23,7 +23,7 @@ export interface PolicySection {
 }
 
 /** Shown under the page title. Update whenever the sections below change. */
-export const PRIVACY_LAST_UPDATED = "3 September 2026";
+export const PRIVACY_LAST_UPDATED = "30 October 2026";
 
 export const PRIVACY_SECTIONS: PolicySection[] = [
   {
@@ -43,7 +43,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
         kind: "text",
         lead: "Information you send.",
         body:
-          "If you use the contact form, the first name, last name, email address, and message you type are delivered to Abdus Salam's inbox so he can reply. That is the whole payload — there is no hidden field, no marketing list, and the site has no database, so nothing you send is stored on the site itself.",
+          "If you use the contact form, the first name, last name, email address, phone number (if you choose to give one), and message you type are delivered to Abdus Salam's inbox so he can reply. That is the whole payload — there is no hidden field, no marketing list, and the site has no database, so nothing you send is stored on the site itself.",
       },
       {
         kind: "text",

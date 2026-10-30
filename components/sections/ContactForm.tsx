@@ -9,6 +9,19 @@ import { Toast } from "@/components/ui/Toast";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+// Strips disallowed characters as they're typed or pasted. The inputs are
+// uncontrolled, so the value is rewritten in place; the API re-checks both.
+function stripOnInput(disallowed: RegExp) {
+  return (event: FormEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const cleaned = input.value.replace(disallowed, "");
+    if (cleaned !== input.value) input.value = cleaned;
+  };
+}
+
+const stripDigits = stripOnInput(/\d/g);
+const stripNonPhone = stripOnInput(/[^\d+\s()-]/g);
+
 const inputClasses =
   "w-full rounded-xl border border-accent/20 bg-accent/[0.03] px-4 py-3 text-sm text-foreground placeholder:text-foreground/40 outline-none transition-all duration-300 hover:border-accent/35 focus:border-accent/70 focus:bg-accent/[0.06] focus:shadow-[0_0_22px_-8px_rgb(34_197_94/0.8)]";
 
@@ -24,6 +37,7 @@ export function ContactForm() {
     const payload = {
       firstName: String(data.get("firstName") ?? ""),
       lastName: String(data.get("lastName") ?? ""),
+      phone: String(data.get("phone") ?? ""),
       email: String(data.get("email") ?? ""),
       message: String(data.get("message") ?? ""),
     };
@@ -72,12 +86,19 @@ export function ContactForm() {
             type="text"
             required
             placeholder="Name"
+            onInput={stripDigits}
             className={inputClasses}
           />
         </label>
         <label className="block">
           <span className="mb-2 block text-sm font-medium text-foreground">Last name</span>
-          <input name="lastName" type="text" placeholder="Surname" className={inputClasses} />
+          <input
+            name="lastName"
+            type="text"
+            placeholder="Surname"
+            onInput={stripDigits}
+            className={inputClasses}
+          />
         </label>
       </motion.div>
 
@@ -88,6 +109,22 @@ export function ContactForm() {
           type="email"
           required
           placeholder="you@example.com"
+          className={inputClasses}
+        />
+      </motion.label>
+
+      <motion.label variants={fadeUp} className="block">
+        <span className="mb-2 block text-sm font-medium text-foreground">
+          Phone <span className="text-foreground/40">(optional)</span>
+        </span>
+        <input
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          maxLength={20}
+          placeholder="+91 98765 43210"
+          onInput={stripNonPhone}
           className={inputClasses}
         />
       </motion.label>
