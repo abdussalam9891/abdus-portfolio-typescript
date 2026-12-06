@@ -16,19 +16,37 @@ export const romanEnterprises: CaseStudy = {
   images: [
     {
       src: "/images/work/roman-enterprises/home.webp",
-      alt: "Roman Enterprises homepage hero: Precision at the edge",
+      alt: "Home page: Precision at the edge",
+    },
+    {
+      src: "/images/work/roman-enterprises/academy.webp",
+      alt: "Academy: we don't just sell a product, we teach the process",
+    },
+    {
+      src: "/images/work/roman-enterprises/product.webp",
+      alt: "Product page for Professional Edge Paint",
     },
     {
       src: "/images/work/roman-enterprises/products.webp",
-      alt: "Roman Enterprises product range: professional edge paint and edge filler & primer",
+      alt: "Product range: edge paint and edge filler & primer",
     },
     {
       src: "/images/work/roman-enterprises/applications.webp",
-      alt: "Roman Enterprises applications grid: belts, briefcases, small leather goods, industrial manufacturing",
+      alt: "Applications: belts, briefcases, small leather goods, industrial",
     },
     {
-      src: "/images/work/roman-enterprises/hero.webp",
-      alt: "Roman Enterprises homepage on mobile",
+      src: "/images/work/roman-enterprises/t-academy.webp",
+      alt: "Academy page on a tablet",
+      device: "tablet",
+    },
+    {
+      src: "/images/work/roman-enterprises/m-product.webp",
+      alt: "Product page on a phone",
+      device: "phone",
+    },
+    {
+      src: "/images/work/roman-enterprises/m-applications.webp",
+      alt: "Applications page on a phone",
       device: "phone",
     },
   ],

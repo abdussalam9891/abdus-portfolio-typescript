@@ -15,11 +15,34 @@ export const ivps: CaseStudy = {
   images: [
     {
       src: "/images/work/ivps/home.webp",
-      alt: "Indo Valley Public School homepage hero: Where curiosity grows deep roots",
+      alt: "Home page: Where curiosity grows deep roots",
+    },
+    {
+      src: "/images/work/ivps/academics.webp",
+      alt: "Academics page: twelve years of school, four clear stages",
+    },
+    {
+      src: "/images/work/ivps/campus.webp",
+      alt: "Campus and facilities page",
     },
     {
       src: "/images/work/ivps/promises.webp",
-      alt: "Indo Valley Public School 'Four promises we keep every single day' section",
+      alt: "Four promises we keep every single day",
+    },
+    {
+      src: "/images/work/ivps/t-academics.webp",
+      alt: "Academics page on a tablet, with the stage accordion",
+      device: "tablet",
+    },
+    {
+      src: "/images/work/ivps/m-home.webp",
+      alt: "Home page on a phone",
+      device: "phone",
+    },
+    {
+      src: "/images/work/ivps/m-admissions.webp",
+      alt: "Admissions steps on a phone",
+      device: "phone",
     },
   ],
   liveUrl: "https://indovalleypublicschool.in",

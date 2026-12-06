@@ -15,16 +15,35 @@ export const reisagri: CaseStudy = {
   images: [
     {
       src: "/images/work/reisagri/hero.webp",
-      alt: "REISAGRI Trading about page hero: Building trusted agricultural supply chains worldwide",
+      alt: "About page hero: Building trusted agricultural supply chains worldwide",
       aspect: "1385 / 544",
     },
     {
+      src: "/images/work/reisagri/products-page.webp",
+      alt: "Products page: premium agricultural commodities for global markets",
+    },
+    {
       src: "/images/work/reisagri/products.webp",
-      alt: "REISAGRI product list: basmati and non-basmati rice, wheat, sugar, maize, pulses",
+      alt: "Product list: basmati and non-basmati rice, wheat, sugar, maize, pulses",
     },
     {
       src: "/images/work/reisagri/values.webp",
-      alt: "REISAGRI values section: transparent communication, reliable delivery, long-term partnerships",
+      alt: "Values: transparent communication, reliable delivery, long-term partnerships",
+    },
+    {
+      src: "/images/work/reisagri/t-products.webp",
+      alt: "Products page on a tablet",
+      device: "tablet",
+    },
+    {
+      src: "/images/work/reisagri/m-about.webp",
+      alt: "About page on a phone",
+      device: "phone",
+    },
+    {
+      src: "/images/work/reisagri/m-contact.webp",
+      alt: "Contact page on a phone",
+      device: "phone",
     },
   ],
   liveUrl: "https://reisagritrading.com",

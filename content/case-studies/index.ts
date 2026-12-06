@@ -11,7 +11,7 @@ import { ivps } from "./ivps";
 import { vikings } from "./vikings";
 
 export type { CaseStudy, CaseStudyImage } from "./types";
-export { DEFAULT_DESKTOP_ASPECT } from "./types";
+export { DEFAULT_DESKTOP_ASPECT, DEFAULT_TABLET_ASPECT, DEFAULT_PHONE_ASPECT } from "./types";
 
 // Order is display order, strongest first. The home page shows the
 // `featured` ones (client work leads — that is who the home page is for);

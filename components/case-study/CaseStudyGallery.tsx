@@ -1,54 +1,70 @@
-import { BrowserFrame, PhoneFrame } from "@/components/ui/DeviceFrame";
-import { DEFAULT_DESKTOP_ASPECT, type CaseStudy } from "@/content/case-studies";
+import { DeviceScene } from "@/components/sections/DeviceScene";
+import { BrowserFrame, PhoneFrame, TabletFrame } from "@/components/ui/DeviceFrame";
+import { aspectOf, splitByDevice } from "@/lib/device-images";
+import type { CaseStudy } from "@/content/case-studies";
 
 /**
- * Every screenshot of the project, uncropped, in device frames: desktop
- * captures full width one under another (each fades up as it arrives),
- * then any phone captures side by side.
+ * Case study screenshots in three acts:
+ * 1. the device scene — desktop, tablet and phone together;
+ * 2. "Pages" — every other desktop page, uncropped, in browser windows
+ *    (first one wide, the rest two to a row);
+ * 3. "On phones and tablets" — the mobile captures side by side, bottoms
+ *    aligned like devices standing on a shelf.
  */
-export function CaseStudyGallery({
-  images,
-  liveUrl,
-}: {
-  images: CaseStudy["images"];
-  liveUrl?: string;
-}) {
-  const desktop = images.filter((image) => image.device !== "phone");
-  const phones = images.filter((image) => image.device === "phone");
+export function CaseStudyGallery({ caseStudy }: { caseStudy: CaseStudy }) {
+  const { desktops, tablets, phones } = splitByDevice(caseStudy.images);
+  const pages = desktops.slice(1);
+  const handhelds = [...tablets, ...phones];
 
   return (
-    <section className="border-t border-line px-6 md:px-10 py-12">
-      <div className="mx-auto max-w-5xl rounded-[20px] bg-surface px-4 py-8 sm:px-8 md:px-12 md:py-14">
-        {images.length === 0 && (
-          <p className="py-16 text-center text-xs uppercase tracking-wide text-subtle">
-            Screenshots coming soon
-          </p>
+    <section className="border-t border-line px-6 md:px-10 py-14 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <DeviceScene caseStudy={caseStudy} size="hero" priority />
+
+        {pages.length > 0 && (
+          <div className="mt-20 md:mt-28">
+            <div className="flex items-baseline justify-between gap-6">
+              <h2 className="heading-display text-3xl md:text-5xl">Pages</h2>
+              <p className="text-sm text-muted">
+                {desktops.length} desktop screens from the live site
+              </p>
+            </div>
+            <div className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2">
+              {pages.map((image, i) => (
+                <figure key={image.src} className={i === 0 && pages.length % 2 === 1 ? "md:col-span-2" : ""}>
+                  <BrowserFrame
+                    image={image}
+                    url={caseStudy.liveUrl}
+                    aspect={aspectOf(image)}
+                    sizes={i === 0 && pages.length % 2 === 1 ? "(min-width: 1024px) 1100px, 92vw" : "(min-width: 768px) 46vw, 92vw"}
+                  />
+                  <figcaption className="mt-3 text-sm text-muted">{image.alt}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
         )}
 
-        <div className="flex flex-col gap-8 md:gap-12">
-          {desktop.map((image) => (
-            <figure key={image.src}>
-              <BrowserFrame
-                image={image}
-                url={liveUrl}
-                aspect={image.aspect ?? DEFAULT_DESKTOP_ASPECT}
-                sizes="(min-width: 1024px) 900px, 92vw"
-              />
-              <figcaption className="mt-3 text-center text-sm text-muted">{image.alt}</figcaption>
-            </figure>
-          ))}
-        </div>
-
-        {phones.length > 0 && (
-          <div className={`flex flex-wrap justify-center gap-6 md:gap-10 ${desktop.length ? "mt-12" : ""}`}>
-            {phones.map((image) => (
-              <PhoneFrame
-                key={image.src}
-                image={image}
-                sizes="(min-width: 768px) 260px, 60vw"
-                className="w-[60%] max-w-[260px] sm:w-[220px]"
-              />
-            ))}
+        {handhelds.length > 0 && (
+          <div className="mt-20 md:mt-28">
+            <h2 className="heading-display text-3xl md:text-5xl">
+              On phones <span className="muted">and tablets</span>
+            </h2>
+            <div className="mt-10 flex flex-wrap items-end justify-center gap-x-8 gap-y-12 rounded-[20px] bg-surface px-6 pb-10 pt-14 md:gap-x-12 md:px-12">
+              {handhelds.map((image) => {
+                const tablet = image.device === "tablet";
+                return (
+                  <figure key={image.src} className={tablet ? "w-[78%] max-w-[360px] sm:w-[320px]" : "w-[58%] max-w-[230px] sm:w-[210px]"}>
+                    {tablet ? (
+                      <TabletFrame image={image} aspect={aspectOf(image)} sizes="(min-width: 640px) 320px, 78vw" />
+                    ) : (
+                      <PhoneFrame image={image} aspect={aspectOf(image)} sizes="(min-width: 640px) 210px, 58vw" />
+                    )}
+                    <figcaption className="mt-4 text-center text-sm text-muted">{image.alt}</figcaption>
+                  </figure>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>

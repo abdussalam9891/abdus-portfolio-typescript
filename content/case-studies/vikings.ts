@@ -16,15 +16,38 @@ export const vikings: CaseStudy = {
   images: [
     {
       src: "/images/work/vikings/home.webp",
-      alt: "Vikings Gym homepage hero: Train like a champion, over gym footage",
+      alt: "Home page: Train like a champion, over gym footage",
+    },
+    {
+      src: "/images/work/vikings/facilities.webp",
+      alt: "Facilities page: built for every kind of training",
     },
     {
       src: "/images/work/vikings/membership.webp",
-      alt: "Vikings Gym membership plans: monthly, quarterly, half-year and annual",
+      alt: "Membership plans: monthly, quarterly, half-year and annual",
+    },
+    {
+      src: "/images/work/vikings/bmi.webp",
+      alt: "BMI calculator page",
     },
     {
       src: "/images/work/vikings/zones.webp",
-      alt: "Vikings Gym 'Four zones. One standard.' facilities section",
+      alt: "Four zones, one standard: the facilities section",
+    },
+    {
+      src: "/images/work/vikings/t-facilities.webp",
+      alt: "Facilities page on a tablet",
+      device: "tablet",
+    },
+    {
+      src: "/images/work/vikings/m-home.webp",
+      alt: "Home page on a phone",
+      device: "phone",
+    },
+    {
+      src: "/images/work/vikings/m-membership.webp",
+      alt: "Membership page on a phone",
+      device: "phone",
     },
   ],
   liveUrl: "https://vikings-one.vercel.app",

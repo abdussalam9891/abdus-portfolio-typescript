@@ -15,16 +15,39 @@ export const gemoraStorefront: CaseStudy = {
   images: [
     {
       src: "/images/work/gemora-storefront/home.webp",
-      alt: "Gemora storefront homepage with the wedding collection banner",
+      alt: "Home page with the wedding collection banner",
+    },
+    {
+      src: "/images/work/gemora-storefront/product.webp",
+      alt: "Product page: material options, wishlist, add to cart and buy now",
+      aspect: "1466 / 678",
+    },
+    {
+      src: "/images/work/gemora-storefront/catalogue.webp",
+      alt: "Catalogue with category and style filters",
+      aspect: "1466 / 678",
     },
     {
       src: "/images/work/gemora-storefront/campaign.webp",
-      alt: "Gemora storefront campaign banner: Designed to shine with you",
+      alt: "Campaign banner: Designed to shine with you",
     },
     {
-      src: "/images/work/gemora-storefront/hero.webp",
-      alt: "Gemora shop-by-style product grid on mobile",
+      src: "/images/work/gemora-storefront/t-products.webp",
+      alt: "All jewellery page on a tablet",
+      device: "tablet",
+      aspect: "550 / 678",
+    },
+    {
+      src: "/images/work/gemora-storefront/m-home.webp",
+      alt: "Home page on a phone",
       device: "phone",
+      aspect: "390 / 678",
+    },
+    {
+      src: "/images/work/gemora-storefront/m-product.webp",
+      alt: "Product page on a phone",
+      device: "phone",
+      aspect: "390 / 678",
     },
   ],
   liveUrl: "https://gemora-jwelry.vercel.app",

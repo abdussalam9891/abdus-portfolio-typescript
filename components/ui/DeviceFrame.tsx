@@ -5,34 +5,45 @@ interface FrameImage {
   alt: string;
 }
 
-/**
- * Minimal phone bezel around a tall screenshot. Purely decorative chrome —
- * the screenshot itself carries the alt text.
- */
-export function PhoneFrame({
-  image,
-  sizes,
-  className = "",
-  priority = false,
-}: {
+interface FrameProps {
   image: FrameImage;
   sizes: string;
+  /** CSS aspect-ratio of the screenshot, e.g. "390 / 734". */
+  aspect: string;
   className?: string;
   priority?: boolean;
-}) {
+}
+
+/**
+ * Phone bezel around a mobile capture: thin black body, a small camera
+ * island, and the screenshot at its own aspect ratio so nothing is cropped.
+ * Purely decorative chrome — the screenshot carries the alt text.
+ */
+export function PhoneFrame({ image, sizes, aspect, className = "", priority = false }: FrameProps) {
   return (
     <div
-      className={`rounded-[2.2rem] border border-black/10 bg-[#050505] p-[6px] shadow-[0_30px_60px_-24px_rgb(0_0_0/0.28)] ${className}`}
+      className={`relative rounded-[2.1rem] bg-[#0d0d0d] p-[7px] shadow-[0_30px_60px_-24px_rgb(0_0_0/0.35)] ring-1 ring-black/10 ${className}`}
     >
-      <div className="relative aspect-[52/100] overflow-hidden rounded-[1.85rem] bg-surface-2">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className="object-cover object-top"
+      <div className="relative overflow-hidden rounded-[1.7rem] bg-surface-2" style={{ aspectRatio: aspect }}>
+        <Image src={image.src} alt={image.alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
+        <span
+          aria-hidden="true"
+          className="absolute left-1/2 top-[7px] h-[14px] w-[28%] -translate-x-1/2 rounded-full bg-[#0d0d0d]"
         />
+      </div>
+    </div>
+  );
+}
+
+/** Tablet bezel: wider, even border and a dot camera on the top edge. */
+export function TabletFrame({ image, sizes, aspect, className = "", priority = false }: FrameProps) {
+  return (
+    <div
+      className={`relative rounded-[1.6rem] bg-[#0d0d0d] p-[10px] shadow-[0_30px_60px_-24px_rgb(0_0_0/0.35)] ring-1 ring-black/10 ${className}`}
+    >
+      <span aria-hidden="true" className="absolute left-1/2 top-[3px] size-[4px] -translate-x-1/2 rounded-full bg-white/20" />
+      <div className="relative overflow-hidden rounded-[0.9rem] bg-surface-2" style={{ aspectRatio: aspect }}>
+        <Image src={image.src} alt={image.alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
       </div>
     </div>
   );
@@ -49,15 +60,7 @@ export function BrowserFrame({
   sizes,
   className = "",
   priority = false,
-}: {
-  image: FrameImage;
-  url?: string;
-  /** CSS aspect-ratio of the screenshot, e.g. "1385 / 544". */
-  aspect: string;
-  sizes: string;
-  className?: string;
-  priority?: boolean;
-}) {
+}: FrameProps & { url?: string }) {
   const host = url ? safeHost(url) : undefined;
 
   return (
@@ -77,14 +80,7 @@ export function BrowserFrame({
         )}
       </div>
       <div className="relative bg-surface-2" style={{ aspectRatio: aspect }}>
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className="object-cover object-top"
-        />
+        <Image src={image.src} alt={image.alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
       </div>
     </div>
   );

@@ -16,15 +16,42 @@ export const sherEBihar: CaseStudy = {
   images: [
     {
       src: "/images/work/sher-e-bihar/home.webp",
-      alt: "Hotel Sher-e-Bihar homepage hero: Stay, dine & celebrate on NH-19, with the check-availability form",
+      alt: "Home page: Stay, dine and celebrate on NH-19, with the availability form",
     },
     {
-      src: "/images/work/sher-e-bihar/about.webp",
-      alt: "Hotel Sher-e-Bihar welcome section with the hotel building and key facts",
+      src: "/images/work/sher-e-bihar/rooms.webp",
+      alt: "Rooms page: family room with photos, amenities and booking buttons",
+    },
+    {
+      src: "/images/work/sher-e-bihar/banquet.webp",
+      alt: "Banquet page for weddings, parties and family functions",
+    },
+    {
+      src: "/images/work/sher-e-bihar/gallery.webp",
+      alt: "Photo gallery with filters for exterior, rooms, dining and banquet",
     },
     {
       src: "/images/work/sher-e-bihar/dining.webp",
-      alt: "Hotel Sher-e-Bihar dining section with dish photos and the restaurant interior",
+      alt: "Dining section with dish photos and the restaurant",
+    },
+    {
+      src: "/images/work/sher-e-bihar/about.webp",
+      alt: "Welcome section with the hotel building and key facts",
+    },
+    {
+      src: "/images/work/sher-e-bihar/t-home.webp",
+      alt: "Home page on a tablet",
+      device: "tablet",
+    },
+    {
+      src: "/images/work/sher-e-bihar/m-home.webp",
+      alt: "Home page on a phone, with the sticky Book bar",
+      device: "phone",
+    },
+    {
+      src: "/images/work/sher-e-bihar/m-rooms.webp",
+      alt: "Rooms page on a phone",
+      device: "phone",
     },
   ],
   liveUrl: "https://hotelsherebihar.com",

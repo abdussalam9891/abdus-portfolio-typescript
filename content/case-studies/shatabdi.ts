@@ -16,11 +16,34 @@ export const shatabdi: CaseStudy = {
   images: [
     {
       src: "/images/work/shatabdi/home.webp",
-      alt: "Shatabdi Public School homepage hero with the school assembly and admissions bar",
+      alt: "Home page hero with the admissions bar",
+    },
+    {
+      src: "/images/work/shatabdi/campus.webp",
+      alt: "Campus and school life page",
+    },
+    {
+      src: "/images/work/shatabdi/academics.webp",
+      alt: "Academics page: a complete CBSE pathway",
     },
     {
       src: "/images/work/shatabdi/about.webp",
-      alt: "Shatabdi Public School welcome section with school facts: years of teaching, students, library books, campus area",
+      alt: "Welcome section with years of teaching, students, library books and campus area",
+    },
+    {
+      src: "/images/work/shatabdi/t-campus.webp",
+      alt: "Campus page on a tablet, with school facts",
+      device: "tablet",
+    },
+    {
+      src: "/images/work/shatabdi/m-home.webp",
+      alt: "Home page on a phone",
+      device: "phone",
+    },
+    {
+      src: "/images/work/shatabdi/m-academics.webp",
+      alt: "Academics page on a phone",
+      device: "phone",
     },
   ],
   liveUrl: "https://shatabdigaya.com",

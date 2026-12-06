@@ -42,6 +42,8 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
     <main className="flex-1">
       <CaseStudyHero caseStudy={caseStudy} />
 
+      <CaseStudyGallery caseStudy={caseStudy} />
+
       <CaseStudySection label="Problem" center>
         <p className="mt-4 text-base sm:text-lg text-muted text-pretty">
           {caseStudy.problem}
@@ -53,8 +55,6 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
           {caseStudy.approach}
         </p>
       </CaseStudySection>
-
-      <CaseStudyGallery images={caseStudy.images} liveUrl={caseStudy.liveUrl} />
 
       <CaseStudySection label="Outcome" center>
         <p className="mt-4 text-base sm:text-lg text-muted text-pretty">

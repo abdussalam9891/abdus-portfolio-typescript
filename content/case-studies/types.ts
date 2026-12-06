@@ -1,13 +1,18 @@
 export interface CaseStudyImage {
   src: string;
   alt: string;
-  device?: "phone" | "desktop";
-  /** CSS aspect-ratio of a desktop capture, when it isn't the standard 1466 / 734. */
+  device?: "phone" | "tablet" | "desktop";
+  /**
+   * CSS aspect-ratio of the capture when it isn't the default for its device
+   * (desktop 1466 / 734, tablet 550 / 734, phone 390 / 734).
+   */
   aspect?: string;
 }
 
-/** Aspect ratio of the standard desktop capture. */
+/** Aspect ratio of the standard captures, per device. */
 export const DEFAULT_DESKTOP_ASPECT = "1466 / 734";
+export const DEFAULT_TABLET_ASPECT = "550 / 734";
+export const DEFAULT_PHONE_ASPECT = "390 / 734";
 
 export interface CaseStudy {
   slug: string;

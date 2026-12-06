@@ -40,11 +40,12 @@ Visual direction (premium redesign, December 2026): **modelled on imperialmilest
   /ui                            → Buttons, badges, nav, generic primitives
   /motion                       → RevealText, ScrollFillText, Marquee, SpinBadge, CountUp
   /ui
-    DeviceFrame.tsx             → PhoneFrame / BrowserFrame around screenshots
+    DeviceFrame.tsx             → BrowserFrame / TabletFrame / PhoneFrame around screenshots
   /sections
     Hero.tsx
     WorkShowcase.tsx            → large alternating project cards (home + /work)
-    ProjectVisual.tsx           → screenshots set in device frames on a panel
+    ProjectVisual.tsx           → card visual (wraps DeviceScene)
+    DeviceScene.tsx             → desktop + tablet + phone scene with parallax
     Services.tsx                → "What I do" + "How it works"
     AboutTeaser.tsx
     ContactBlock.tsx
@@ -110,7 +111,7 @@ Modelled on imperialmilestone.com (GSAP there; Framer Motion here):
 
 ## Screenshots
 
-Screenshots live in `/public/images/work/{slug}/` and are shown inside `PhoneFrame` / `BrowserFrame`, never raw. Crop browser chrome (tabs, bookmarks bar, scrollbar), any captured mouse cursor and phone status bars out of the file itself. The standard capture is a 1466×734 desktop viewport — images default to `device: "desktop"` with that aspect; set `device: "phone"` for mobile captures and `aspect` for any other desktop size. The first desktop image is the card cover; a phone image, if any, overlaps it. Avoid screenshots with close-ups of students (school sites) or named private individuals.
+Screenshots live in `/public/images/work/{slug}/` and are shown inside `PhoneFrame` / `BrowserFrame`, never raw. Crop browser chrome (tabs, bookmarks bar, scrollbar), any captured mouse cursor and phone status bars out of the file itself. Each project should have several desktop pages plus a tablet and a phone capture. Standard sizes: desktop 1466×734, tablet 550×734 (a 768px-wide layout scaled 0.716), phone 390×734; set `aspect` on any image that differs. Images default to `device: "desktop"`; set `"tablet"` / `"phone"` for the others. `DeviceScene` composes the first desktop, tablet and phone into the card and case-study visual; the case study then lists every other desktop page ("Pages") and every tablet/phone capture. Tablet and phone captures are taken by loading the live site's own pages in 390px / 768px iframes on the same origin. Avoid screenshots with close-ups of students (school sites) or named private individuals.
 
 ## Human-touch rules (no "AI-generated" look)
 

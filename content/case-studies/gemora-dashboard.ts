@@ -23,17 +23,19 @@ export const gemoraDashboard: CaseStudy = {
   images: [
     {
       src: "/images/work/gemora-dashboard/login.webp",
-      alt: "Gemora admin console sign-in screen",
+      alt: "Admin console sign-in screen",
     },
     {
       src: "/images/work/gemora-dashboard/dark.webp",
-      alt: "Gemora admin dashboard revenue chart and recent orders in dark mode",
+      alt: "Revenue chart and recent orders, dark mode, on a phone",
       device: "phone",
+      aspect: "900 / 1751",
     },
     {
       src: "/images/work/gemora-dashboard/light.webp",
-      alt: "Gemora admin dashboard revenue chart and recent orders in light mode",
+      alt: "Revenue chart and recent orders, light mode, on a phone",
       device: "phone",
+      aspect: "900 / 1756",
     },
   ],
   liveUrl: "https://jwelry-admin-dashboard.vercel.app/login",

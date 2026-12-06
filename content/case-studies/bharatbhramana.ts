@@ -16,20 +16,38 @@ export const bharatbhramana: CaseStudy = {
   images: [
     {
       src: "/images/work/bharatbhramana/home.webp",
-      alt: "BharatBhramana homepage hero: Less noise, more journey",
+      alt: "Home page: Less noise, more journey",
+    },
+    {
+      src: "/images/work/bharatbhramana/kerala.webp",
+      alt: "Kerala tour page with a photo grid",
+      aspect: "1466 / 678",
     },
     {
       src: "/images/work/bharatbhramana/trips.webp",
-      alt: "BharatBhramana tour packages: Golden Triangle, Kerala, Goa, Manali",
+      alt: "Tour packages: Golden Triangle, Kerala, Goa, Manali",
     },
     {
       src: "/images/work/bharatbhramana/why.webp",
-      alt: "BharatBhramana why-choose-us section",
+      alt: "Why travellers choose us",
     },
     {
-      src: "/images/work/bharatbhramana/hero.webp",
-      alt: "BharatBhramana homepage on mobile",
+      src: "/images/work/bharatbhramana/t-kerala.webp",
+      alt: "Kerala tour page on a tablet",
+      device: "tablet",
+      aspect: "550 / 678",
+    },
+    {
+      src: "/images/work/bharatbhramana/m-home.webp",
+      alt: "Home page on a phone",
       device: "phone",
+      aspect: "390 / 678",
+    },
+    {
+      src: "/images/work/bharatbhramana/m-cars.webp",
+      alt: "Cars page on a phone",
+      device: "phone",
+      aspect: "390 / 678",
     },
   ],
   liveUrl: "https://bharat-bharman.vercel.app",

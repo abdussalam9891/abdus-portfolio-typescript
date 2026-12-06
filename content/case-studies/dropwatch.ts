@@ -24,17 +24,19 @@ export const dropwatch: CaseStudy = {
   images: [
     {
       src: "/images/work/dropwatch/landing.webp",
-      alt: "DropWatch landing page: Never miss a price drop",
+      alt: "Landing page: Never miss a price drop",
     },
     {
       src: "/images/work/dropwatch/home.webp",
-      alt: "DropWatch tracked products list on mobile",
+      alt: "Tracked products list on a phone",
       device: "phone",
+      aspect: "900 / 1734",
     },
     {
       src: "/images/work/dropwatch/price-history.webp",
-      alt: "DropWatch price history chart on mobile",
+      alt: "Price history chart on a phone",
       device: "phone",
+      aspect: "900 / 1699",
     },
   ],
   liveUrl: "https://get-dropwatch.vercel.app",
