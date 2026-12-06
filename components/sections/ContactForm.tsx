@@ -21,7 +21,7 @@ const stripDigits = stripOnInput(/\d/g);
 const stripNonPhone = stripOnInput(/[^\d+\s()-]/g);
 
 const inputClasses =
-  "w-full rounded-xl border border-line bg-black/[0.02] px-4 py-3 text-sm text-foreground placeholder:text-subtle outline-none transition-colors duration-200 hover:border-line-strong focus:border-black/40 focus:bg-black/[0.04]";
+  "w-full rounded-md border border-line bg-black/[0.02] px-4 py-3 text-sm text-foreground placeholder:text-subtle outline-none transition-colors duration-200 hover:border-line-strong focus:border-black/40 focus:bg-black/[0.04]";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -57,7 +57,7 @@ export function ContactForm() {
 
       setStatus("success");
       setToastMessage(
-        `Thanks, ${payload.firstName}! Your message is on its way — I'll get back to you soon.`
+        `Thanks, ${payload.firstName}! Your message is on its way. I'll get back to you soon.`
       );
       form.reset();
     } catch {

@@ -51,8 +51,8 @@ export function ContactBlock({ showHeading = true }: { showHeading?: boolean }) 
             </>
           )}
           <p className={`${showHeading ? "mt-6" : ""} max-w-md text-lg leading-relaxed text-muted`}>
-            Tell me what you&apos;re building. WhatsApp is fastest — I usually
-            reply the same day.
+            Tell me what you&apos;re building. WhatsApp is the quickest way to
+            reach me.
           </p>
 
           <div className="mt-8">
@@ -98,10 +98,10 @@ export function ContactBlock({ showHeading = true }: { showHeading?: boolean }) 
         </div>
 
         <div className="md:col-span-7">
-          <div className="rounded-2xl border border-line bg-surface p-6 md:p-10">
+          <div className="rounded-[14px] border border-line bg-surface p-6 md:p-10">
             <h3 className="text-xl font-medium tracking-tight">Or send a message</h3>
             <p className="mt-2 mb-8 text-sm text-muted">
-              A few lines about the project is enough — I&apos;ll reply by email.
+              A few lines about the project is enough. I&apos;ll reply by email.
             </p>
             <ContactForm />
           </div>

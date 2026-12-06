@@ -1,112 +1,98 @@
-"use client";
-
-import { motion } from "framer-motion";
+import Link from "next/link";
 import { RevealText } from "@/components/motion/RevealText";
-import { useReducedMotion } from "@/lib/reduced-motion";
-import { fadeUp, staggerChildren } from "@/lib/motion";
-import { FiGlobe, FiShoppingBag, FiLayout, FiServer } from "react-icons/fi";
-import type { IconType } from "react-icons";
 
 interface Service {
-  icon: IconType;
   title: string;
   body: string;
-  example: string;
+  /** Real projects that show this, linked to their case studies. */
+  examples: { label: string; href: string }[];
 }
 
-// Each service points at a real project in /content, so every claim on this
-// list can be checked by clicking through to the work.
+/*
+ * A plain list, not a grid of identical icon cards — the icon-on-top
+ * feature card is one of the most-cited "AI-generated" tells. Every service
+ * points at real work.
+ */
 const SERVICES: Service[] = [
   {
-    icon: FiGlobe,
-    title: "Business websites",
-    body: "Multi-page sites that make a company look as credible online as it is in person — written, designed and built to bring in enquiries.",
-    example: "Hotel Sher-e-Bihar, Shatabdi, REISAGRI",
+    title: "Websites for local businesses",
+    body: "Hotels, schools and gyms whose customers find them on their phone. Pages that answer the questions people actually call to ask, and a WhatsApp button on every one.",
+    examples: [
+      { label: "Hotel Sher-e-Bihar", href: "/work/sher-e-bihar" },
+      { label: "Shatabdi Public School", href: "/work/shatabdi-public-school" },
+      { label: "Vikings Gym", href: "/work/vikings-gym" },
+    ],
   },
   {
-    icon: FiShoppingBag,
-    title: "E-commerce",
-    body: "Storefronts with catalogue, cart, wishlist, sign-in and checkout, plus the admin side to run orders, coupons and content.",
-    example: "Gemora storefront & dashboard",
+    title: "Company sites for B2B",
+    body: "For firms that sell to other businesses and need to look credible to a buyer abroad or a factory owner next door.",
+    examples: [
+      { label: "REISAGRI", href: "/work/reisagri" },
+      { label: "Roman Enterprises", href: "/work/roman-enterprises" },
+    ],
   },
   {
-    icon: FiLayout,
-    title: "Web apps & dashboards",
-    body: "Custom tools with auth, roles, payments and data — built on Next.js, React, Node and Supabase or MongoDB.",
-    example: "Gemora admin, DropWatch",
+    title: "Online stores and admin panels",
+    body: "Catalogue, cart, checkout and Razorpay on the front; orders, coupons, content and staff roles on the back.",
+    examples: [
+      { label: "Gemora Storefront", href: "/work/gemora-storefront" },
+      { label: "Gemora Admin", href: "/work/gemora-dashboard" },
+    ],
   },
   {
-    icon: FiServer,
-    title: "Launch & care",
-    body: "Domain, DNS, hosting, email, SEO basics and performance — set up properly, so the site is fast and findable from day one.",
-    example: "shatabdigaya.com, indovalleypublicschool.in",
-  },
-];
-
-const STEPS = [
-  {
-    title: "Talk",
-    body: "A short call or WhatsApp chat about your business, goals and budget. You get a clear scope and a fixed quote.",
-  },
-  {
-    title: "Design",
-    body: "Structure, content and look agreed before any code — so there are no surprises later.",
-  },
-  {
-    title: "Build",
-    body: "Development with regular previews on a live link you can open on your phone and comment on.",
-  },
-  {
-    title: "Launch",
-    body: "Domain, hosting and SEO set up, site handed over — and I stay reachable for changes after go-live.",
+    title: "Domain, hosting and email",
+    body: "I buy or connect the domain, set up hosting and the school or business email, and make sure Google can find the site.",
+    examples: [
+      { label: "shatabdigaya.com", href: "/work/shatabdi-public-school" },
+      { label: "indovalleypublicschool.in", href: "/work/indo-valley-public-school" },
+    ],
   },
 ];
 
 export function Services() {
-  const reduced = useReducedMotion();
-
   return (
-    <section className="border-t border-line px-6 md:px-10 py-24 md:py-32">
+    <section className="px-6 md:px-10 pt-16 pb-28 md:pt-20 md:pb-40">
       <div className="mx-auto max-w-6xl">
         <p className="eyebrow">What I do</p>
         <RevealText
-          text="One developer for the whole job,"
-          muted="idea to live site."
-          className="mt-4 max-w-4xl text-5xl md:text-7xl"
+          text="Four kinds of work,"
+          muted="all of it shipped."
+          className="mt-3 max-w-4xl text-5xl md:text-7xl"
         />
 
-        <motion.ul
-          className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2"
-          initial={reduced ? "visible" : "hidden"}
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          variants={staggerChildren}
-        >
-          {SERVICES.map(({ icon: Icon, title, body, example }) => (
-            <motion.li key={title} variants={fadeUp} className="flex flex-col bg-surface p-8 md:p-10">
-              <Icon className="size-5 text-accent-bright" aria-hidden="true" />
-              <h3 className="heading-display mt-6 text-3xl">{title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{body}</p>
-              <p className="mt-auto pt-6 text-xs text-subtle">
-                Seen in: <span className="text-muted">{example}</span>
+        <ul className="mt-14 border-t border-line-strong">
+          {SERVICES.map(({ title, body, examples }) => (
+            <li
+              key={title}
+              className="grid gap-4 border-b border-line py-8 md:grid-cols-12 md:gap-10 md:py-10"
+            >
+              <h3 className="heading-display text-3xl md:col-span-4 md:text-[2.1rem]">{title}</h3>
+              <p className="leading-relaxed text-muted md:col-span-5">{body}</p>
+              <p className="text-sm md:col-span-3">
+                <span className="text-subtle">For example </span>
+                {examples.map((ex, i) => (
+                  <span key={ex.href}>
+                    <Link href={ex.href} className="link-underline text-foreground">
+                      {ex.label}
+                    </Link>
+                    {i < examples.length - 1 ? ", " : ""}
+                  </span>
+                ))}
               </p>
-            </motion.li>
+            </li>
           ))}
-        </motion.ul>
+        </ul>
 
-        <div className="mt-24">
-          <p className="eyebrow">How it works</p>
-          <ol className="mt-8 grid gap-10 md:grid-cols-4 md:gap-8">
-            {STEPS.map((step, i) => (
-              <li key={step.title} className="border-t border-line-strong pt-6">
-                <span className="font-mono text-xs text-subtle">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="heading-display mt-3 text-4xl">{step.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+        <div className="mt-20 grid gap-6 md:grid-cols-12">
+          <p className="eyebrow md:col-span-4">How a project usually goes</p>
+          <p className="text-lg leading-relaxed text-foreground md:col-span-8 md:text-xl">
+            We talk on WhatsApp or a call about what you need. You get a written
+            quote with a fixed price before any work starts. I share a live
+            preview link early, so you can open it on your phone and tell me
+            what to change. When it&apos;s right, I connect the domain, set up
+            hosting and email, and hand it over. After launch I&apos;m still on
+            the same WhatsApp number.
+          </p>
         </div>
       </div>
     </section>

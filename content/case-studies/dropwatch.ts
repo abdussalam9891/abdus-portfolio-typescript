@@ -3,11 +3,11 @@ import type { CaseStudy } from "./types";
 export const dropwatch: CaseStudy = {
   slug: "dropwatch",
   clientName: "DropWatch",
-  category: "Product / Solo Build",
+  category: "My own product",
   oneLiner:
-    "A solo-built price-tracking product — scraping, alerts, and charts, shipped end to end.",
+    "A price tracker I built on my own: paste a product link, get an email when the price drops.",
   problem:
-    "Wanted to build and ship a full end-to-end product solo — price tracking for online products, notifying users when prices drop.",
+    "Wanted to build and ship a full end-to-end product solo: price tracking for online products, notifying users when prices drop.",
   approach:
     "Built with Next.js App Router and TypeScript, Firecrawl for scraping target product pages, Supabase for auth, database, and scheduled jobs (pg_cron), Resend for email alerts, and Recharts for price history visualization.",
   techStack: [
@@ -24,7 +24,7 @@ export const dropwatch: CaseStudy = {
   images: [
     {
       src: "/images/work/dropwatch/landing.webp",
-      alt: "DropWatch landing page — Never miss a price drop",
+      alt: "DropWatch landing page: Never miss a price drop",
     },
     {
       src: "/images/work/dropwatch/home.webp",

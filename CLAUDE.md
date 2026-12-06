@@ -112,6 +112,19 @@ Modelled on imperialmilestone.com (GSAP there; Framer Motion here):
 
 Screenshots live in `/public/images/work/{slug}/` and are shown inside `PhoneFrame` / `BrowserFrame`, never raw. Crop browser chrome (tabs, bookmarks bar, scrollbar), any captured mouse cursor and phone status bars out of the file itself. The standard capture is a 1466×734 desktop viewport — images default to `device: "desktop"` with that aspect; set `device: "phone"` for mobile captures and `aspect` for any other desktop size. The first desktop image is the card cover; a phone image, if any, overlaps it. Avoid screenshots with close-ups of students (school sites) or named private individuals.
 
+## Human-touch rules (no "AI-generated" look)
+
+Drawn from an Ask HN thread on spotting vibe-coded sites, Adrian Krebs' "design slop" post and the Anti-AI-slop ban list (Dec 2026). Check every change against these:
+
+- **Copy is specific to Abdus.** Real places (Sherghati, Gaya, Aurangabad, Delhi), real kinds of clients, real projects. No "empower / leverage / unlock / seamless", no headline that could sit on anyone's site.
+- **Em dashes are rationed.** Use commas, colons, full stops or brackets in visible copy. (Code comments are fine.)
+- **Sentence case everywhere.** No all-caps tracked labels (`.eyebrow` is plain sentence case), no Title Case categories.
+- **No badge pill above the H1, no stat-banner row, no numbered 1-2-3 step cards, no grid of identical icon-on-top feature cards.** Services are a plain list; the process is a paragraph.
+- **One primary button per view.** Secondary actions are text links. Tech stacks are written as a sentence, not rows of pills.
+- **No status dots, glows, gradients or colour accent.** Black and greys only.
+- **Vary radius by role** (inputs ~6px, cards ~14px, project panels ~20px, buttons pill) and **vary section spacing** by weight.
+- **Motion:** masked heading reveals, project parallax, the marquee and the scroll-turned badge. No fade-up on every element, nothing pulsing or looping on its own.
+
 ## Visit counter
 
 The footer shows a running total of visits (`lib/views.ts`, `app/api/views/route.ts`,

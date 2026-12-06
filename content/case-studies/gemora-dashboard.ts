@@ -2,12 +2,12 @@ import type { CaseStudy } from "./types";
 
 export const gemoraDashboard: CaseStudy = {
   slug: "gemora-dashboard",
-  clientName: "Gemora — Admin Dashboard",
-  category: "Internal Tooling / Admin",
+  clientName: "Gemora Admin",
+  category: "Admin panel for a jewellery store",
   oneLiner:
-    "The admin system behind Gemora — RBAC, payments, and CMS tooling for order and content management.",
+    "The back office for a jewellery store: orders, products, coupons, Razorpay payments and role-based access.",
   problem:
-    "The storefront needed a companion admin system for managing products, orders, coupons, and content — with proper role-based access control.",
+    "The storefront needed a companion admin system for managing products, orders, coupons and content, with proper role-based access control.",
   approach:
     "Built the admin dashboard with React 19, Vite, Tailwind CSS v4, and shadcn/ui. Implemented RBAC across all admin routes, Razorpay payment integration with signature verification, and the backend CMS management tools the storefront depends on.",
   techStack: [
@@ -37,7 +37,7 @@ export const gemoraDashboard: CaseStudy = {
     },
   ],
   liveUrl: "https://jwelry-admin-dashboard.vercel.app/login",
-  liveNote: "The dashboard sits behind RBAC — sign in with the demo account below.",
+  liveNote: "The dashboard sits behind a login. Sign in with the demo account below.",
   demoCredentials: {
     email: "demo.gemora@example.com",
     password: "demo@9891",

@@ -128,9 +128,8 @@ export function Nav() {
             href={CONTACT.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-premium btn-ghost inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm"
+            className="btn-premium btn-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm"
           >
-            <span className="size-1.5 rounded-full bg-accent-bright" aria-hidden="true" />
             Let&apos;s talk
           </a>
         </div>

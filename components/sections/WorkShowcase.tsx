@@ -1,13 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
-import { LiveSiteLink } from "@/components/ui/LiveSiteLink";
 import { ProjectVisual } from "@/components/sections/ProjectVisual";
 import { RevealText } from "@/components/motion/RevealText";
-import { useReducedMotion } from "@/lib/reduced-motion";
-import { fadeUp } from "@/lib/motion";
 import type { CaseStudy } from "@/content/case-studies";
 
 interface WorkShowcaseProps {
@@ -23,8 +19,6 @@ interface WorkShowcaseProps {
  * Demo logins and caveats live on the case study page, not here.
  */
 export function WorkShowcase({ caseStudies, showHeader = true }: WorkShowcaseProps) {
-  const reduced = useReducedMotion();
-
   return (
     <section
       id="work"
@@ -54,15 +48,11 @@ export function WorkShowcase({ caseStudies, showHeader = true }: WorkShowcasePro
         </div>
         )}
 
-        <div className={`${showHeader ? "mt-16" : ""} flex flex-col gap-20 md:gap-28`}>
+        <div className={`${showHeader ? "mt-16" : ""} flex flex-col gap-24 md:gap-36`}>
           {caseStudies.map((caseStudy, index) => (
-            <motion.article
+            <article
               key={caseStudy.slug}
               className="group grid items-center gap-8 md:grid-cols-12 md:gap-12"
-              initial={reduced ? "visible" : "hidden"}
-              whileInView="visible"
-              viewport={{ once: true, margin: "-60px" }}
-              variants={fadeUp}
             >
               <Link
                 href={`/work/${caseStudy.slug}`}
@@ -73,12 +63,11 @@ export function WorkShowcase({ caseStudies, showHeader = true }: WorkShowcasePro
               </Link>
 
               <div className="md:col-span-5">
-                <p className="eyebrow flex items-center gap-3">
-                  <span className="font-mono text-muted">
+                <p className="eyebrow">
+                  <span className="mr-3 font-mono text-foreground">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
-                  {caseStudy.category}
+                  {caseStudy.category.replace(" / ", ", ")}
                 </p>
                 <h3 className="heading-display mt-4 text-4xl md:text-6xl">
                   <Link href={`/work/${caseStudy.slug}`} className="hover:text-muted transition-colors">
@@ -102,34 +91,41 @@ export function WorkShowcase({ caseStudies, showHeader = true }: WorkShowcasePro
                   </div>
                 </dl>
 
-                <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
-                  {caseStudy.techStack.slice(0, 5).map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-full border border-line px-2.5 py-1 text-xs text-muted"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-6 text-sm text-subtle">
+                  Built with {listJoin(caseStudy.techStack.slice(0, 4))}.
+                </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
+                <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-medium">
                   <Link
                     href={`/work/${caseStudy.slug}`}
-                    className="btn-premium btn-ghost inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm"
+                    className="link-underline inline-flex items-center gap-1.5 text-foreground"
                   >
-                    Case study
-                    <FiArrowUpRight className="size-4" aria-hidden="true" />
+                    Read the case study
+                    <FiArrowRight className="size-4" aria-hidden="true" />
                   </Link>
                   {caseStudy.liveUrl && (
-                    <LiveSiteLink href={caseStudy.liveUrl} clientName={caseStudy.clientName} />
+                    <a
+                      href={caseStudy.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline inline-flex items-center gap-1 text-muted transition-colors hover:text-foreground"
+                    >
+                      Visit {new URL(caseStudy.liveUrl).host.replace(/^www\./, "")}
+                      <FiArrowUpRight className="size-4" aria-hidden="true" />
+                    </a>
                   )}
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
     </section>
   );
+}
+
+/** "A, B and C" — reads like a sentence instead of a row of pills. */
+function listJoin(items: string[]) {
+  if (items.length <= 1) return items.join("");
+  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }

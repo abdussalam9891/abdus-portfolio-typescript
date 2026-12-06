@@ -4,9 +4,9 @@ import { caseStudies } from "@/content/case-studies";
 import { RevealText } from "@/components/motion/RevealText";
 
 export const metadata: Metadata = {
-  title: "Work — Abdus Salam",
+  title: "Work · Abdus Salam",
   description:
-    "Case studies from client and product work — B2B sites, e-commerce, and solo-built products, shipped end to end.",
+    "Hotels, schools, a gym, B2B companies, an online store and a price tracker: ten projects, all live.",
 };
 
 export default function WorkPage() {
@@ -23,9 +23,10 @@ export default function WorkPage() {
             className="mt-4 max-w-5xl text-5xl md:text-8xl"
           />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            {caseStudies.length} projects — hotels, schools, a gym, B2B companies,
-            e-commerce and solo-built products. Each one is live; open the case
-            study for the problem, the approach, the stack and more screenshots.
+            {caseStudies.length} projects: hotels, schools, a gym, B2B companies,
+            an online store and a couple of things I built for myself. All of
+            them are live. Each case study has the brief, what I built and more
+            screenshots.
           </p>
         </div>
       </header>

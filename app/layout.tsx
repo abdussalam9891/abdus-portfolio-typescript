@@ -24,11 +24,11 @@ const funnelDisplay = Funnel_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Abdus Salam — Full-Stack Developer",
+  title: "Abdus Salam · Full-stack developer",
   description:
-    "Full-stack developer in New Delhi. I design, build and launch fast, production-ready websites and web apps for businesses — from first sketch to domain, hosting and SEO.",
+    "Full-stack developer in New Delhi. Websites for hotels, schools, gyms and growing businesses, from design to domain, hosting and email.",
   openGraph: {
-    title: "Abdus Salam — Full-Stack Developer",
+    title: "Abdus Salam · Full-stack developer",
     description:
       "Websites and web apps for businesses, designed, built and launched end to end.",
     type: "website",

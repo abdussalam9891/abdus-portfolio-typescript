@@ -3,11 +3,9 @@ import { notFound } from "next/navigation";
 import { CaseStudyHero } from "@/components/case-study/CaseStudyHero";
 import { CaseStudyGallery } from "@/components/case-study/CaseStudyGallery";
 import { CaseStudySection } from "@/components/case-study/CaseStudyContent";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { DemoCredentials } from "@/components/ui/DemoCredentials";
 import { caseStudies, getCaseStudy } from "@/content/case-studies";
-import { getSkillIcon } from "@/lib/skill-icons";
 import { CONTACT } from "@/lib/contact";
 
 interface WorkDetailPageProps {
@@ -27,7 +25,7 @@ export async function generateMetadata({
   if (!caseStudy) return {};
 
   return {
-    title: `${caseStudy.clientName} — Case Study`,
+    title: `${caseStudy.clientName} · Case study`,
     description: caseStudy.oneLiner,
   };
 }
@@ -65,13 +63,9 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
       </CaseStudySection>
 
       <CaseStudySection label="Tech stack" center>
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
-          {caseStudy.techStack.map((tech) => (
-            <Badge key={tech} icon={getSkillIcon(tech)}>
-              {tech}
-            </Badge>
-          ))}
-        </div>
+        <p className="mt-4 text-base sm:text-lg text-muted">
+          {caseStudy.techStack.join(", ")}
+        </p>
       </CaseStudySection>
 
       {caseStudy.liveUrl && (
@@ -96,7 +90,7 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
             Need something <em>like this?</em>
           </h2>
           <p className="mt-4 max-w-md text-muted">
-            Tell me about your project on WhatsApp — I usually reply the same day.
+            Tell me about your project on WhatsApp.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button href={CONTACT.whatsappHref}>Start a project</Button>

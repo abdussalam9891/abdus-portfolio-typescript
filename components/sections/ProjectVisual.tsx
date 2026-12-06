@@ -32,7 +32,7 @@ export function ProjectVisual({
   return (
     <div
       ref={ref}
-      className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-line bg-surface"
+      className="relative aspect-[16/11] overflow-hidden rounded-[20px] bg-surface"
     >
       <motion.div
         aria-hidden="true"

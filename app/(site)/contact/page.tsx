@@ -3,8 +3,8 @@ import { ContactBlock } from "@/components/sections/ContactBlock";
 import { RevealText } from "@/components/motion/RevealText";
 
 export const metadata: Metadata = {
-  title: "Contact — Abdus Salam",
-  description: "Start a project — WhatsApp, email, phone, or the contact form.",
+  title: "Contact · Abdus Salam",
+  description: "Start a project on WhatsApp, email, phone or the contact form.",
 };
 
 export default function ContactPage() {

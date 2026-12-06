@@ -150,12 +150,11 @@ body::before {
     animation: marquee var(--marquee-duration, 40s) linear infinite;
   }
 
-  /* Small uppercase section label: "01 — Selected work". */
+  /* Small section label, sentence case. All-caps tracked labels are one of
+     the most-cited "AI-generated" tells, so this stays plain. */
   .eyebrow {
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--subtle);
+    font-size: 0.875rem;
+    color: var(--muted);
   }
 
   /* Emphasis inside body copy — brighter, not coloured. */

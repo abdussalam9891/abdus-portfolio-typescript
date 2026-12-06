@@ -3,7 +3,7 @@ import type { CaseStudy } from "./types";
 export const bharatbhramana: CaseStudy = {
   slug: "bharatbhramana",
   clientName: "BharatBhramana",
-  category: "Consumer / Travel & Tourism",
+  category: "Travel, private car tours",
   oneLiner:
     "A conversion-focused, WhatsApp-first booking site for a Jaipur tour operator.",
   problem:
@@ -16,11 +16,11 @@ export const bharatbhramana: CaseStudy = {
   images: [
     {
       src: "/images/work/bharatbhramana/home.webp",
-      alt: "BharatBhramana homepage hero — Less noise, more journey",
+      alt: "BharatBhramana homepage hero: Less noise, more journey",
     },
     {
       src: "/images/work/bharatbhramana/trips.webp",
-      alt: "BharatBhramana tour packages — Golden Triangle, Kerala, Goa, Manali",
+      alt: "BharatBhramana tour packages: Golden Triangle, Kerala, Goa, Manali",
     },
     {
       src: "/images/work/bharatbhramana/why.webp",
