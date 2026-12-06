@@ -1,36 +1,36 @@
 @import "tailwindcss";
 
-/* The site is dark-only by design — there is no light palette and no theme
-   toggle. Every component reads these vars rather than
+/* One light theme, modelled on imperialmilestone.com — no dark palette and
+   no theme toggle. Every component reads these vars rather than
    hard-coded colours, so this block is the single place to retune them. */
 :root {
-  color-scheme: dark;
-  /* Neutral near-black. The old ground was tinted green and every surface,
-     border and glow repeated the accent, which made the whole page read as
-     one colour. Premium comes from restraint: neutrals carry the page, the
-     accent is reserved for the primary action and a few small signals. */
-  --background: #0a0a0b;
-  --foreground: #ededea;
-  --muted: #a1a1a6;
-  --subtle: #6e6e73;
-  --line: rgb(255 255 255 / 0.08);
-  --line-strong: rgb(255 255 255 / 0.16);
+  color-scheme: light;
+  /* Light, neutral palette modelled on imperialmilestone.com: a soft grey
+     page, white cards, near-black type and black as the only "accent".
+     No green anywhere — the accent vars are kept as names so components
+     don't change, but they all resolve to ink. */
+  --background: #f5f5f5;
+  --foreground: #0b0b0b;
+  --muted: #666666;
+  --subtle: #8c8c8c;
+  --line: rgb(0 0 0 / 0.08);
+  --line-strong: rgb(0 0 0 / 0.16);
   /* Raised card ground. */
-  --surface: #121214;
-  --surface-2: #18181b;
+  --surface: #ffffff;
+  --surface-2: #ececec;
 
-  /* Accent — used sparingly: primary button, availability dot, focus ring,
-     small labels. --accent-bright is the one to use for text. */
-  --accent-deep: #16a34a;
-  --accent: #22c55e;
-  --accent-bright: #4ade80;
-  --accent-soft: #86efac;
+  /* "Accent" = ink. Primary buttons, the availability dot, focus ring. */
+  --accent-deep: #000000;
+  --accent: #111111;
+  --accent-bright: #111111;
+  --accent-soft: #333333;
 
-  --gh-level-0: #161b17;
-  --gh-level-1: #0e4429;
-  --gh-level-2: #006d32;
-  --gh-level-3: #26a641;
-  --gh-level-4: #39d353;
+  /* GitHub contribution graph, in greys. */
+  --gh-level-0: #e6e6e6;
+  --gh-level-1: #c4c4c4;
+  --gh-level-2: #8f8f8f;
+  --gh-level-3: #555555;
+  --gh-level-4: #111111;
 }
 
 @theme inline {
@@ -72,12 +72,12 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(70rem 40rem at 50% -20%, rgb(255 255 255 / 0.045), transparent 70%);
+  background: radial-gradient(70rem 40rem at 50% -20%, rgb(255 255 255 / 0.7), transparent 70%);
 }
 
 ::selection {
-  background: var(--accent);
-  color: #04120a;
+  background: var(--foreground);
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
@@ -88,16 +88,15 @@ body::before {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgb(255 255 255 / 0.12);
+  background: rgb(0 0 0 / 0.15);
   border-radius: 999px;
   border: 2px solid var(--background);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(255 255 255 / 0.22);
+  background: rgb(0 0 0 / 0.3);
 }
 
-/* One accent-coloured focus ring for everything interactive, so keyboard
-   users get the same green language as hover states. */
+/* One ink-coloured focus ring for everything interactive. */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -196,14 +195,14 @@ body::before {
     transform: translateY(0) scale(0.98);
   }
 
-  /* Primary: the one solid accent surface on the page. */
+  /* Primary: solid black pill, white text — as on imperialmilestone.com. */
   .btn-primary {
-    background-color: var(--accent-bright);
-    color: #06110a;
+    background-color: var(--foreground);
+    color: #ffffff;
   }
 
   .btn-premium.btn-primary:hover {
-    background-color: var(--accent-soft);
+    background-color: #333333;
   }
 
   /* Ghost: hairline, neutral. */
@@ -214,8 +213,8 @@ body::before {
   }
 
   .btn-premium.btn-ghost:hover {
-    border-color: rgb(255 255 255 / 0.32);
-    background-color: rgb(255 255 255 / 0.04);
+    border-color: rgb(0 0 0 / 0.4);
+    background-color: rgb(0 0 0 / 0.03);
   }
 
   /* Underline that grows from the left — nav links and inline text links.

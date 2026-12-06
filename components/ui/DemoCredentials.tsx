@@ -73,7 +73,7 @@ function CopyField({ label, value }: { label: string; value: string }) {
         type="button"
         onClick={copy}
         aria-label={copied ? `${label} copied` : `Copy ${label.toLowerCase()}`}
-        className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-accent-bright transition-all duration-300 hover:border-white/30 hover:bg-white/5"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-accent-bright transition-all duration-300 hover:border-black/30 hover:bg-black/5"
       >
         {copied ? (
           <FiCheck className="size-4" aria-hidden="true" />

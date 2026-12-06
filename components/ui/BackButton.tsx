@@ -12,7 +12,7 @@ export function BackButton() {
       href="/"
       aria-label="Back to home"
       title="Back to home"
-      className="group flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong text-foreground transition-all duration-300 hover:border-white/30 hover:bg-accent/10 hover:text-foreground hover:"
+      className="group flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong text-foreground transition-all duration-300 hover:border-black/30 hover:bg-accent/10 hover:text-foreground hover:"
     >
       <FiArrowLeft
         size={18}

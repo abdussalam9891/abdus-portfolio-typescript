@@ -132,7 +132,7 @@ export function GithubActivity({
           href={`https://github.com/${username}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm text-muted underline decoration-white/30 underline-offset-4 transition-colors duration-300 hover:text-foreground"
+          className="text-sm text-muted underline decoration-black/30 underline-offset-4 transition-colors duration-300 hover:text-foreground"
         >
           @{username} on GitHub
         </a>

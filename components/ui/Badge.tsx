@@ -4,9 +4,8 @@ import type { ReactNode } from "react";
 interface BadgeProps {
   icon?: IconType;
   /**
-   * "accent" fills the pill with a green tint and green text — for the one
-   * badge that should carry weight in a group. "subtle" (the default) keeps
-   * a green rim over the page ground so a wall of them stays quiet.
+   * "accent" is a solid black pill — for the one badge that should carry
+   * weight in a group. "subtle" (the default) is a hairline pill.
    */
   variant?: "subtle" | "accent";
   children: ReactNode;
@@ -15,8 +14,8 @@ interface BadgeProps {
 export function Badge({ icon: Icon, variant = "subtle", children }: BadgeProps) {
   const styles =
     variant === "accent"
-      ? "border-accent/30 bg-accent/10 text-accent-bright"
-      : "border-line bg-white/[0.02] text-muted";
+      ? "border-foreground bg-foreground text-white"
+      : "border-line bg-black/[0.02] text-muted";
 
   return (
     <span

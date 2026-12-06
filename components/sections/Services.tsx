@@ -83,7 +83,7 @@ export function Services() {
           variants={staggerChildren}
         >
           {SERVICES.map(({ icon: Icon, title, body, example }) => (
-            <motion.li key={title} variants={fadeUp} className="flex flex-col bg-background p-8 md:p-10">
+            <motion.li key={title} variants={fadeUp} className="flex flex-col bg-surface p-8 md:p-10">
               <Icon className="size-5 text-accent-bright" aria-hidden="true" />
               <h3 className="heading-display mt-6 text-3xl">{title}</h3>
               <p className="mt-3 leading-relaxed text-muted">{body}</p>

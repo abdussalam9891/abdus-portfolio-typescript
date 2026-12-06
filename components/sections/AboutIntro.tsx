@@ -62,7 +62,7 @@ export function AboutIntro() {
   className="mt-4 text-lg text-muted max-w-2xl"
 >
   Outside my day job, I take on{" "}
-  <strong className="text-foreground font-medium decoration-white/30 underline underline-offset-4">
+  <strong className="text-foreground font-medium decoration-black/30 underline underline-offset-4">
     freelance projects
   </strong>{" "}
   and build my own stuff. If there&apos;s an idea I can turn into a real

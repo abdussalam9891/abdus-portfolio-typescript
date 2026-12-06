@@ -37,7 +37,7 @@ export function SpinBadge({
           <textPath href="#spin-badge-circle">{text}</textPath>
         </text>
       </motion.svg>
-      <span className="flex size-10 items-center justify-center rounded-full bg-accent-bright text-[#06110a]">
+      <span className="flex size-10 items-center justify-center rounded-full bg-accent-bright text-white">
         <FiArrowDownRight className="size-5" />
       </span>
     </div>

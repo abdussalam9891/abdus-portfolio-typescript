@@ -6,7 +6,7 @@ import { useReducedMotion } from "@/lib/reduced-motion";
 
 /**
  * A statement whose words light up one by one as it scrolls through the
- * viewport — dim grey to full white, scrubbed to scroll position rather than
+ * viewport — faint grey to full black, scrubbed to scroll position rather than
  * played on a timer, so the reader sets the pace.
  */
 export function ScrollFillText({

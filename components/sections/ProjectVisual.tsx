@@ -36,7 +36,7 @@ export function ProjectVisual({
     >
       <motion.div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_0%,rgb(255_255_255/0.08),transparent_70%)]"
+        className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_0%,rgb(0_0_0/0.035),transparent_70%)]"
         style={reduced ? undefined : { scale }}
       />
 

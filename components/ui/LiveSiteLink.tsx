@@ -22,7 +22,7 @@ export function LiveSiteLink({ href, clientName, className = "" }: LiveSiteLinkP
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Open the live ${clientName} site in a new tab`}
-      className={`relative z-[2] inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 text-xs font-medium text-foreground transition-colors duration-300 hover:border-white/30 hover:bg-white/5 ${className}`}
+      className={`relative z-[2] inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 text-xs font-medium text-foreground transition-colors duration-300 hover:border-black/30 hover:bg-black/5 ${className}`}
     >
       <FiExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
       Live site

@@ -108,7 +108,7 @@ export function Hero() {
         className="mx-auto mt-20 grid max-w-6xl gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3"
       >
         {FACTS.map((fact) => (
-          <div key={fact.label} className="bg-background p-6 md:p-8">
+          <div key={fact.label} className="bg-surface p-6 md:p-8">
             <dt className="sr-only">{fact.label}</dt>
             <dd className="heading-display text-6xl">
               {typeof fact.value === "number" ? <CountUp value={fact.value} /> : fact.value}

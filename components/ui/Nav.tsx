@@ -143,7 +143,7 @@ export function Nav() {
             aria-expanded={open}
             aria-controls="mobile-nav-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong text-foreground transition-colors duration-300 hover:bg-white/5"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong text-foreground transition-colors duration-300 hover:bg-black/5"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span

@@ -27,7 +27,7 @@ export function CaseStudyHero({ caseStudy }: { caseStudy: CaseStudy }) {
         <motion.div variants={fadeUp}>
           <Link
             href="/work"
-            className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm text-muted transition-colors duration-300 hover:border-white/30 hover:text-foreground"
+            className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm text-muted transition-colors duration-300 hover:border-black/30 hover:text-foreground"
           >
             <FiArrowLeft
               size={16}
