@@ -2,9 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useReducedMotion } from "@/lib/reduced-motion";
 import { fadeUp, staggerChildren } from "@/lib/motion";
-import { BeamBorder } from "@/components/ui/BeamBorder";
 import { Toast } from "@/components/ui/Toast";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -23,10 +21,9 @@ const stripDigits = stripOnInput(/\d/g);
 const stripNonPhone = stripOnInput(/[^\d+\s()-]/g);
 
 const inputClasses =
-  "w-full rounded-xl border border-accent/20 bg-accent/[0.03] px-4 py-3 text-sm text-foreground placeholder:text-foreground/40 outline-none transition-all duration-300 hover:border-accent/35 focus:border-accent/70 focus:bg-accent/[0.06] focus:shadow-[0_0_22px_-8px_rgb(34_197_94/0.8)]";
+  "w-full rounded-xl border border-line bg-white/[0.02] px-4 py-3 text-sm text-foreground placeholder:text-subtle outline-none transition-colors duration-200 hover:border-line-strong focus:border-white/40 focus:bg-white/[0.04]";
 
 export function ContactForm() {
-  const reduced = useReducedMotion();
   const [status, setStatus] = useState<Status>("idle");
   const [toastMessage, setToastMessage] = useState("");
 
@@ -72,10 +69,11 @@ export function ContactForm() {
   return (
     <motion.form
       onSubmit={handleSubmit}
-      className="mt-10 space-y-6 text-left"
-      initial={reduced ? "visible" : "hidden"}
-      whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
+      className="space-y-5 text-left"
+      // Rendered visible from the start: a form that is still fading in
+      // when someone scrolls to it reads as broken, not polished.
+      initial="visible"
+      animate="visible"
       variants={staggerChildren}
     >
       <motion.div variants={fadeUp} className="grid gap-6 sm:grid-cols-2">
@@ -115,7 +113,7 @@ export function ContactForm() {
 
       <motion.label variants={fadeUp} className="block">
         <span className="mb-2 block text-sm font-medium text-foreground">
-          Phone <span className="text-foreground/40">(optional)</span>
+          Phone <span className="text-subtle">(optional)</span>
         </span>
         <input
           name="phone"
@@ -140,7 +138,7 @@ export function ContactForm() {
         />
       </motion.label>
 
-      <motion.div variants={fadeUp} className="flex justify-center">
+      <motion.div variants={fadeUp} className="flex">
         <button
           type="submit"
           disabled={status === "submitting"}
@@ -149,8 +147,6 @@ export function ContactForm() {
           <span className="relative z-[2]">
             {status === "submitting" ? "Sending…" : "Send message"}
           </span>
-          <span aria-hidden="true" className="btn-shine" />
-          <BeamBorder glow width={2} duration={3} color="var(--accent-soft)" />
         </button>
       </motion.div>
 

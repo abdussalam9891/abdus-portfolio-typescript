@@ -13,7 +13,7 @@ export function CaseStudyHero({ caseStudy }: { caseStudy: CaseStudy }) {
 
   return (
     <motion.section
-      className="px-6 md:px-10 pt-8 pb-12 md:pt-10 md:pb-16"
+      className="px-6 md:px-10 pt-12 pb-12 md:pt-20 md:pb-16"
       initial={reduced ? "visible" : "hidden"}
       animate="visible"
       variants={staggerChildren}
@@ -21,13 +21,13 @@ export function CaseStudyHero({ caseStudy }: { caseStudy: CaseStudy }) {
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
         {/*
          * Matches the circular back affordance in components/ui/BackButton.tsx
-         * — same border, glow and arrow-slide on hover — but keeps its label,
+         * — same border and arrow-slide on hover — but keeps its label,
          * since "All work" is a different destination from the nav's "home".
          */}
         <motion.div variants={fadeUp}>
           <Link
             href="/work"
-            className="group inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.05] px-4 py-2 text-sm text-foreground/70 transition-all duration-300 hover:border-accent/60 hover:bg-accent/10 hover:text-accent-bright hover:shadow-[0_0_18px_-4px_rgb(34_197_94/0.6)]"
+            className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm text-muted transition-colors duration-300 hover:border-white/30 hover:text-foreground"
           >
             <FiArrowLeft
               size={16}
@@ -42,13 +42,13 @@ export function CaseStudyHero({ caseStudy }: { caseStudy: CaseStudy }) {
         </motion.div>
         <motion.h1
           variants={fadeUp}
-          className="text-gradient-accent mt-4 text-3xl sm:text-4xl md:text-6xl font-semibold text-balance"
+          className="heading-display mt-4 text-3xl sm:text-5xl md:text-7xl text-balance"
         >
           {caseStudy.clientName}
         </motion.h1>
         <motion.p
           variants={fadeUp}
-          className="mt-4 text-base sm:text-lg text-foreground/70 max-w-2xl text-pretty"
+          className="mt-4 text-base sm:text-lg text-muted max-w-2xl text-pretty"
         >
           {caseStudy.oneLiner}
         </motion.p>

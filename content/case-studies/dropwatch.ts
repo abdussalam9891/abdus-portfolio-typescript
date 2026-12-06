@@ -32,5 +32,6 @@ export const dropwatch: CaseStudy = {
     },
   ],
   liveUrl: "https://get-dropwatch.vercel.app",
-  featured: true,
+  role: "Solo product, end to end",
+  featured: false,
 };

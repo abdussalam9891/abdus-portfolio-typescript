@@ -13,7 +13,7 @@
  * the store was attached.
  *
  * With neither pair set (a fresh clone, no store) every call returns null
- * and the counter simply doesn't render — same rule as the ambient track:
+ * and the counter simply doesn't render:
  * unconfigured means silent, not broken.
  */
 

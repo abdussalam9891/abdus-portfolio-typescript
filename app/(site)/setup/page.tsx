@@ -17,10 +17,10 @@ export default function SetupPage() {
         <p className="text-sm uppercase tracking-widest text-accent-bright/80">
           Setup
         </p>
-        <h1 className="text-gradient-accent mt-4 text-4xl md:text-6xl font-semibold">
+        <h1 className="heading-display mt-4 text-5xl md:text-7xl">
           What I build with
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-foreground/70">
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted">
           My daily editor setup — IDEs, testing tools, themes, extensions, and
           the AI assistants I actually keep switched on.
           {hasGearContent && (
@@ -37,7 +37,7 @@ export default function SetupPage() {
             </>
           )}
         </p>
-        <p className="mt-3 text-sm text-foreground/40">
+        <p className="mt-3 text-sm text-subtle">
           Last updated: {SETUP_LAST_UPDATED}
         </p>
       </div>

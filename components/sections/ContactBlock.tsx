@@ -1,13 +1,9 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
 import type { IconType } from "react-icons";
 import { FaWhatsapp, FaPhone, FaEnvelope, FaGithub, FaLinkedin, FaInstagram, FaXTwitter } from "react-icons/fa6";
-import { useReducedMotion } from "@/lib/reduced-motion";
-import { fadeUp, staggerChildren } from "@/lib/motion";
+import { FiArrowUpRight } from "react-icons/fi";
+import { Button } from "@/components/ui/Button";
 import { CONTACT, SOCIAL } from "@/lib/contact";
-import { BeamBorder } from "@/components/ui/BeamBorder";
 import { ContactForm } from "@/components/sections/ContactForm";
 
 interface ContactMethod {
@@ -19,25 +15,9 @@ interface ContactMethod {
 }
 
 const methods: ContactMethod[] = [
-  {
-    icon: FaWhatsapp,
-    label: "WhatsApp",
-    value: CONTACT.phoneDisplay,
-    href: CONTACT.whatsappHref,
-    external: true,
-  },
-  {
-    icon: FaPhone,
-    label: "Call",
-    value: CONTACT.phoneDisplay,
-    href: CONTACT.phoneHref,
-  },
-  {
-    icon: FaEnvelope,
-    label: "Email",
-    value: CONTACT.email,
-    href: `mailto:${CONTACT.email}`,
-  },
+  { icon: FaWhatsapp, label: "WhatsApp", value: CONTACT.phoneDisplay, href: CONTACT.whatsappHref, external: true },
+  { icon: FaEnvelope, label: "Email", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  { icon: FaPhone, label: "Call", value: CONTACT.phoneDisplay, href: CONTACT.phoneHref },
 ];
 
 const socials: { icon: IconType; label: string; href: string }[] = [
@@ -47,79 +27,86 @@ const socials: { icon: IconType; label: string; href: string }[] = [
   { icon: FaXTwitter, label: "X", href: SOCIAL.twitter },
 ];
 
-export function ContactBlock() {
-  const reduced = useReducedMotion();
-
+/**
+ * Contact section. Deliberately not animated: everything here is visible the
+ * moment it scrolls into view — contact details that are still fading in
+ * read as missing (that is what the old staggered version looked like).
+ */
+export function ContactBlock({ showHeading = true }: { showHeading?: boolean }) {
   return (
-    <motion.section
-      className="px-6 md:px-10 py-16 md:py-24 border-t border-accent/15 text-center"
-      initial={reduced ? "visible" : "hidden"}
-      whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
-      variants={staggerChildren}
+    <section
+      id="contact"
+      className={`scroll-mt-24 px-6 md:px-10 ${
+        showHeading ? "border-t border-line py-24 md:py-32" : "pt-12 pb-24 md:pb-32"
+      }`}
     >
-      <motion.h2
-        variants={fadeUp}
-        className="text-gradient-accent text-2xl md:text-3xl font-semibold"
-      >
-        Let&apos;s talk about your project
-      </motion.h2>
-      <motion.p variants={fadeUp} className="mt-4 text-foreground/70 max-w-xl mx-auto">
-        Reach out directly, or drop a message below — I&apos;d love to hear from you.
-      </motion.p>
+      <div className="mx-auto grid max-w-6xl gap-16 md:grid-cols-12">
+        <div className="md:col-span-5">
+          {showHeading && (
+            <>
+              <p className="eyebrow">Contact</p>
+              <h2 className="heading-display mt-4 text-5xl md:text-7xl">
+                Have a project <em>in mind?</em>
+              </h2>
+            </>
+          )}
+          <p className={`${showHeading ? "mt-6" : ""} max-w-md text-lg leading-relaxed text-muted`}>
+            Tell me what you&apos;re building. WhatsApp is fastest — I usually
+            reply the same day.
+          </p>
 
-      <motion.div
-        variants={staggerChildren}
-        className="mt-10 grid gap-4 sm:grid-cols-3 max-w-3xl mx-auto"
-      >
-        {methods.map(({ icon: Icon, label, value, href, external }) => (
-          <motion.div key={label} variants={fadeUp}>
-            <Link
-              href={href}
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="surface-accent group relative flex items-center gap-4 rounded-2xl border bg-surface p-5 h-full hover:-translate-y-1"
-            >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent-bright transition-all duration-300 group-hover:scale-110 group-hover:bg-accent group-hover:text-background group-hover:shadow-[0_0_22px_-4px_rgb(34_197_94/0.9)]">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-xs uppercase tracking-wide text-accent/70">
-                  {label}
-                </span>
-                <span className="block truncate text-sm font-medium text-foreground">
-                  {value}
-                </span>
-              </span>
-              <BeamBorder hoverOnly glow duration={3.5} />
-            </Link>
-          </motion.div>
-        ))}
-      </motion.div>
+          <div className="mt-8">
+            <Button href={CONTACT.whatsappHref} icon={FaWhatsapp}>
+              Message me on WhatsApp
+            </Button>
+          </div>
 
-      <motion.div variants={fadeUp} className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-        <span className="text-xs uppercase tracking-wide text-foreground/50">
-          Socials
-        </span>
-        <div className="flex items-center justify-center gap-3">
-          {socials.map(({ icon: Icon, label, href }) => (
-            <Link
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="flex size-10 items-center justify-center rounded-full border border-accent/20 bg-accent/[0.04] text-foreground/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-accent/10 hover:text-accent-bright hover:shadow-[0_0_20px_-4px_rgb(34_197_94/0.7)]"
-            >
-              <Icon className="size-4" aria-hidden="true" />
-            </Link>
-          ))}
+          <ul className="mt-12 divide-y divide-line border-y border-line">
+            {methods.map(({ icon: Icon, label, value, href, external }) => (
+              <li key={label}>
+                <Link
+                  href={href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group flex items-center gap-4 py-4"
+                >
+                  <Icon className="size-4 shrink-0 text-subtle transition-colors group-hover:text-foreground" aria-hidden="true" />
+                  <span className="w-20 shrink-0 text-sm text-subtle">{label}</span>
+                  <span className="min-w-0 flex-1 truncate text-sm text-foreground">{value}</span>
+                  <FiArrowUpRight
+                    className="size-4 shrink-0 text-subtle transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex items-center gap-2">
+            {socials.map(({ icon: Icon, label, href }) => (
+              <Link
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-line-strong hover:text-foreground"
+              >
+                <Icon className="size-4" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
         </div>
-      </motion.div>
 
-      <motion.div variants={fadeUp} className="mt-16 border-t border-accent/15 pt-10 max-w-2xl mx-auto">
-        <h3 className="text-xl font-semibold">Or send a message directly</h3>
-        <ContactForm />
-      </motion.div>
-    </motion.section>
+        <div className="md:col-span-7">
+          <div className="rounded-2xl border border-line bg-surface p-6 md:p-10">
+            <h3 className="text-xl font-medium tracking-tight">Or send a message</h3>
+            <p className="mt-2 mb-8 text-sm text-muted">
+              A few lines about the project is enough — I&apos;ll reply by email.
+            </p>
+            <ContactForm />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

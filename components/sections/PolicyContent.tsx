@@ -20,7 +20,7 @@ export function PolicyContent({ sections }: { sections: PolicySection[] }) {
         {sections.map((section, index) => (
           <motion.section
             key={section.title}
-            className="border-t border-accent/15 py-10"
+            className="border-t border-line py-10"
             initial={reduced ? "visible" : "hidden"}
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
@@ -35,7 +35,7 @@ export function PolicyContent({ sections }: { sections: PolicySection[] }) {
             <h2 className="mt-2 text-xl md:text-2xl font-semibold text-foreground/90">
               {section.title}
             </h2>
-            <div className="mt-4 space-y-4 leading-relaxed text-foreground/70">
+            <div className="mt-4 space-y-4 leading-relaxed text-muted">
               {section.blocks.map((block, blockIndex) => (
                 <Block key={blockIndex} block={block} />
               ))}

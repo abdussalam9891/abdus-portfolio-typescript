@@ -16,10 +16,10 @@ export default function GearPage() {
         <p className="text-sm uppercase tracking-widest text-accent-bright/80">
           Gear
         </p>
-        <h1 className="text-gradient-accent mt-4 text-4xl md:text-6xl font-semibold">
+        <h1 className="heading-display mt-4 text-5xl md:text-7xl">
           The desk
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-foreground/70">
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted">
           Hardware and everyday software. For the editor itself — themes,
           extensions, assistants — see{" "}
           <Link
@@ -37,7 +37,7 @@ export default function GearPage() {
       ) : (
         // content/gear.ts is still empty, so this page is unlinked from the
         // footer. Say so plainly rather than shipping an invented list.
-        <p className="mx-auto max-w-2xl px-6 md:px-10 text-center text-foreground/50">
+        <p className="mx-auto max-w-2xl px-6 md:px-10 text-center text-subtle">
           Still writing this one up.
         </p>
       )}

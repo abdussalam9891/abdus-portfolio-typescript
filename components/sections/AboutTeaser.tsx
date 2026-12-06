@@ -1,51 +1,31 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-import { useReducedMotion } from "@/lib/reduced-motion";
-import { fadeUp } from "@/lib/motion";
 
 export function AboutTeaser() {
-  const reduced = useReducedMotion();
-
   return (
-    <motion.section
-      className="px-6 md:px-10 py-16 md:py-24 border-t border-accent/15"
-      initial={reduced ? "visible" : "hidden"}
-      whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
-      variants={fadeUp}
-    >
-     <div className="max-w-2xl mx-auto">
-  <h2 className="text-gradient-accent text-2xl md:text-3xl font-semibold">
-    Who&apos;s building this
-  </h2>
-
-  <p className="mt-4 text-foreground/70">
-    I&apos;m a full-stack developer based in{" "}
-    <span className="text-accent-bright">New Delhi</span>. I enjoy taking
-    an idea from{" "}
-    <strong className="text-accent-glow font-semibold">
-      “what if we built this?”
-    </strong>{" "}
-    to something real — designing it, coding it, getting it live, and
-    figuring out everything in between.
-  </p>
-
-  <p className="mt-4 text-foreground/70">
-    Alongside my day job, I work with freelance clients on websites and
-    digital products — from the first line of code to{" "}
-    <strong className="text-accent-glow font-semibold">
-      the final deployment.
-    </strong>
-  </p>
-
-  <div className="mt-6">
-    <Button href="/about" variant="ghost">
-      More about me
-    </Button>
-  </div>
-</div>
-    </motion.section>
+    <section className="border-t border-line px-6 md:px-10 py-24 md:py-32">
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <p className="eyebrow">About</p>
+        </div>
+        <div className="md:col-span-8">
+          <p className="heading-display text-3xl leading-[1.2] md:text-5xl md:leading-[1.15]">
+            I&apos;m a full-stack developer in New Delhi. I like taking an idea
+            from <em>&ldquo;what if we built this?&rdquo;</em> to something
+            real, live and in use.
+          </p>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
+            Alongside a full-time development role, I work with a small number
+            of freelance clients at a time — so each project gets direct
+            attention from the first line of code to the final deployment, and
+            you always talk to the person building it.
+          </p>
+          <div className="mt-10">
+            <Button href="/about" variant="ghost">
+              More about me
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

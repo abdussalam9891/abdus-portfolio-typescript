@@ -8,6 +8,7 @@ import { FiMenu, FiX } from "react-icons/fi";
 import { useReducedMotion } from "@/lib/reduced-motion";
 import { fadeUp, slideInLeft, staggerChildren } from "@/lib/motion";
 import { BackButton } from "@/components/ui/BackButton";
+import { CONTACT } from "@/lib/contact";
 
 const LINKS = [
   { href: "/work", label: "Work" },
@@ -42,7 +43,7 @@ export function Nav() {
 
   return (
     <motion.header
-      className="sticky top-0 z-40 border-b border-accent/15 bg-background/80 backdrop-blur"
+      className="sticky top-0 z-40 border-b border-line bg-background/80 backdrop-blur"
       initial={reduced ? "visible" : "hidden"}
       animate="visible"
       variants={fadeUp}
@@ -79,8 +80,8 @@ export function Nav() {
               href="/"
               className="group flex items-center font-semibold tracking-tight"
             >
-              <span className="transition-colors duration-300 group-hover:text-accent-bright">
-                Abdus
+              <span className="transition-colors duration-300 group-hover:text-muted">
+                Abdus Salam
               </span>
             </Link>
 
@@ -96,7 +97,7 @@ export function Nav() {
                 >
                   <Link
                     href="/"
-                    className="block rounded-md border border-accent/25 bg-background/95 px-3 py-1.5 text-xs text-foreground/70 shadow-lg shadow-black/30 backdrop-blur transition-colors duration-300 hover:border-accent/50 hover:text-accent-bright"
+                    className="block rounded-md border border-line bg-background/95 px-3 py-1.5 text-xs text-muted shadow-lg shadow-black/30 backdrop-blur transition-colors duration-300 hover:text-foreground"
                   >
                     Home
                   </Link>
@@ -107,7 +108,7 @@ export function Nav() {
         </div>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-6 text-sm">
+        <div className="hidden md:flex items-center gap-8 text-sm">
           {LINKS.map(({ href, label }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
             return (
@@ -115,14 +116,23 @@ export function Nav() {
                 key={href}
                 href={href}
                 data-active={active}
-                className={`link-underline transition-colors duration-300 hover:text-accent-bright ${
-                  active ? "text-accent-bright" : "text-foreground/60"
+                className={`link-underline transition-colors duration-300 hover:text-foreground ${
+                  active ? "text-foreground" : "text-muted"
                 }`}
               >
                 {label}
               </Link>
             );
           })}
+          <a
+            href={CONTACT.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-premium btn-ghost inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm"
+          >
+            <span className="size-1.5 rounded-full bg-accent-bright" aria-hidden="true" />
+            Let&apos;s talk
+          </a>
         </div>
 
         {/* Mobile controls */}
@@ -133,7 +143,7 @@ export function Nav() {
             aria-expanded={open}
             aria-controls="mobile-nav-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent/[0.05] text-foreground transition-colors duration-300 hover:border-accent/60 hover:text-accent-bright"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong text-foreground transition-colors duration-300 hover:bg-white/5"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -160,7 +170,7 @@ export function Nav() {
             animate={{ height: "auto", opacity: 1 }}
             exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
             transition={{ duration: reduced ? 0.01 : 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-accent/15 md:hidden"
+            className="overflow-hidden border-t border-line md:hidden"
           >
             <motion.div
               variants={staggerChildren}
@@ -176,8 +186,8 @@ export function Nav() {
                       href={href}
                       className={`block py-3 text-base transition-colors duration-300 ${
                         active
-                          ? "font-medium text-accent-bright"
-                          : "text-foreground/60 hover:text-accent-soft"
+                          ? "font-medium text-foreground"
+                          : "text-muted hover:text-foreground"
                       }`}
                     >
                       {label}

@@ -43,13 +43,13 @@ export function SetupContent({ sections }: { sections: SetupSection[] }) {
             <div className="mt-5 space-y-5">
               {section.groups.map((group) => (
                 <div key={group.label}>
-                  <h3 className="text-sm text-accent/70">{group.label}</h3>
+                  <h3 className="text-sm text-subtle">{group.label}</h3>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {group.items.map((item) => (
                       <Badge key={item.name} icon={getSkillIcon(item.name)}>
                         {item.name}
                         {item.note && (
-                          <span className="normal-case text-foreground/40">
+                          <span className="normal-case text-subtle">
                             ({item.note})
                           </span>
                         )}

@@ -21,5 +21,6 @@ export const gemoraStorefront: CaseStudy = {
   liveUrl: "https://gemora-jwelry.vercel.app",
   liveNote:
     "Phone and email OTP sign-in is paused right now — the Firebase free tier quota ran out. Browsing, filtering, cart and wishlist all still work.",
-  featured: true,
+  role: "Storefront, auth & CMS",
+  featured: false,
 };

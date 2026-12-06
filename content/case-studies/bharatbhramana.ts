@@ -20,5 +20,6 @@ export const bharatbhramana: CaseStudy = {
     },
   ],
   liveUrl: "https://bharat-bharman.vercel.app",
+  role: "Design & build",
   featured: true,
 };

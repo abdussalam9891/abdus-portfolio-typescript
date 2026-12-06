@@ -47,7 +47,6 @@ export function Button({
         />
       )}
       <span className="relative z-[2]">{children}</span>
-      <span aria-hidden="true" className="btn-shine" />
     </Link>
   );
 }

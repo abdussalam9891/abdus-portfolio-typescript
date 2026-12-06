@@ -7,7 +7,13 @@ export interface CaseStudy {
   approach: string; // what Abdus actually built/decided, 2-4 sentences
   techStack: string[];
   outcome: string; // status/result — live traffic, delivered, client type
-  images: { src: string; alt: string }[];
+  /**
+   * Screenshots, first one is the cover. `device` picks the frame they are
+   * shown in: most shots are phone captures (tall), so "phone" is the
+   * default; set "desktop" for a wide browser-width capture. Crop browser
+   * chrome and phone status bars out of the file itself.
+   */
+  images: { src: string; alt: string; device?: "phone" | "desktop" }[];
   liveUrl?: string;
   /**
    * Caveat shown alongside the live link — a feature that's currently paused,
@@ -16,5 +22,7 @@ export interface CaseStudy {
   liveNote?: string;
   /** Read-only demo account for a live site that sits behind a login. */
   demoCredentials?: { email: string; password: string };
+  /** Short label for what Abdus did — "Design & build", "Solo product". */
+  role?: string;
   featured: boolean; // controls home page condensed grid
 }

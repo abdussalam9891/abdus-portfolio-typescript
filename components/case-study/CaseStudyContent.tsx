@@ -23,14 +23,14 @@ export function CaseStudySection({
 
   return (
     <motion.section
-      className="px-6 md:px-10 py-10 border-t border-accent/15"
+      className="px-6 md:px-10 py-12 border-t border-line"
       initial={reduced ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
       variants={fadeUp}
     >
       <div className={center ? "max-w-3xl mx-auto text-center" : "max-w-3xl"}>
-        <h2 className="text-sm uppercase tracking-widest text-accent-bright/80">
+        <h2 className="eyebrow">
           {label}
         </h2>
         {children}

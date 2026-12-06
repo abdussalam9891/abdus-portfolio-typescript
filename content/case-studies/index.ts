@@ -8,13 +8,16 @@ import { gemoraDashboard } from "./gemora-dashboard";
 
 export type { CaseStudy };
 
+// Order is display order, strongest first. The home page shows the
+// `featured` ones (client work leads — that is who the home page is for);
+// /work shows all of them.
 export const caseStudies: CaseStudy[] = [
+  gemoraDashboard,
   reisagri,
   romanEnterprises,
   bharatbhramana,
-  dropwatch,
   gemoraStorefront,
-  gemoraDashboard,
+  dropwatch,
 ];
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {

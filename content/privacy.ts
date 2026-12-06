@@ -6,7 +6,7 @@
  *
  * Keep this HONEST. Every claim here is checkable against the code:
  * no analytics package is installed, no cookies are set, the only browser
- * storage is the three sessionStorage keys named in section 03, the only
+ * storage is the one sessionStorage key named in section 03, the only
  * thing counted is the single total in lib/views.ts, and the contact
  * form's only destination is the Resend call in app/api/contact/route.ts.
  * If any of that changes, this file changes in the same commit — a policy
@@ -23,7 +23,7 @@ export interface PolicySection {
 }
 
 /** Shown under the page title. Update whenever the sections below change. */
-export const PRIVACY_LAST_UPDATED = "30 October 2026";
+export const PRIVACY_LAST_UPDATED = "7 December 2026";
 
 export const PRIVACY_SECTIONS: PolicySection[] = [
   {
@@ -65,20 +65,18 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
       {
         kind: "text",
         body:
-          "This site sets no cookies. It does use a small amount of browser session storage, which lives on your device, is never transmitted to the site, and is discarded when you close the tab:",
+          "This site sets no cookies. It does use one small piece of browser session storage, which lives on your device, is never transmitted to the site, and is discarded when you close the tab:",
       },
       {
         kind: "list",
         items: [
-          "entry-sequence-played — records that you have already seen the opening animation, so it does not replay on every page you visit.",
-          "ambient-audio-muted — records that you muted the background music, so it stays muted for the rest of your visit.",
           "visit-counted — records that this visit has already been added to the footer's total, so reading several pages counts once rather than once per page.",
         ],
       },
       {
         kind: "text",
         body:
-          "Because both are session storage rather than cookies or local storage, they expire on their own when the tab closes. Nothing here is used to identify or track you.",
+          "Because it is session storage rather than a cookie or local storage, it expires on its own when the tab closes. Nothing here is used to identify or track you.",
       },
     ],
   },
@@ -96,12 +94,6 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
         lead: "Images.",
         body:
           "Project screenshots and other imagery are served from this site's own assets.",
-      },
-      {
-        kind: "text",
-        lead: "Background audio.",
-        body:
-          "The ambient track streams from a media host. It is requested lazily — only after you interact with the page, and never if you have muted the site — so a visit where you never click nor press a key does not fetch it at all.",
       },
       {
         kind: "text",
@@ -130,7 +122,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
         kind: "list",
         items: [
           "To read and reply to messages you send through the contact form.",
-          "To remember, for the length of your visit, that you have seen the intro animation, whether you muted the sound, and that your visit has already been counted.",
+          "To remember, for the length of your visit, that your visit has already been counted.",
           "To keep a single running total of visits to the site, shown in the footer.",
           "To keep the site available, diagnose technical problems, and protect it from abuse.",
         ],
@@ -163,8 +155,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
       {
         kind: "list",
         items: [
-          "Mute the background music from the control in the corner of any page. The site also honours your operating system's reduced-motion setting and drops the animation accordingly.",
-          "Clear browser storage, or simply close the tab, to reset the sound and intro preferences described above.",
+          "The site honours your operating system's reduced-motion setting and drops its animation accordingly.",
           "Choose not to use the contact form — WhatsApp, phone, and email reach the same person directly.",
           "Depending on where you live, you may have the right to request access to, correction of, or deletion of information you have sent. Ask through any contact method on the site and it will be honoured.",
         ],

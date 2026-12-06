@@ -36,5 +36,6 @@ export const gemoraDashboard: CaseStudy = {
     email: "demo.gemora@example.com",
     password: "demo@9891",
   },
+  role: "Admin system & payments",
   featured: true,
 };

@@ -40,7 +40,7 @@ export default async function AboutPage() {
         <div className="mt-4 space-y-6">
           {SKILL_GROUPS.map((group) => (
             <div key={group.label}>
-              <h3 className="text-sm text-accent/70">{group.label}</h3>
+              <h3 className="text-sm text-subtle">{group.label}</h3>
               <div className="mt-2 flex flex-wrap justify-center gap-2">
                 {group.skills.map((skill) => (
                   <Badge key={skill} icon={getSkillIcon(skill)}>
@@ -54,14 +54,14 @@ export default async function AboutPage() {
       </CaseStudySection>
 
       <CaseStudySection label="Education" center>
-        <p className="mt-4 text-lg text-foreground/80">
+        <p className="mt-4 text-lg text-muted">
           <span className="text-accent-bright">
             Bachelor of Technology in Electronics &amp; Communication
             Engineering
           </span>{" "}
           (2021 – 2025)
         </p>
-        <p className="mt-1 text-foreground/60">
+        <p className="mt-1 text-muted">
           Deenbandhu Chhotu Ram University of Science &amp; Technology,
           Haryana
         </p>
@@ -75,11 +75,11 @@ export default async function AboutPage() {
             </span>{" "}
             — Fuel It Online (Imperial Milestone Pvt. Ltd.)
           </p>
-          <p className="text-sm text-foreground/50 whitespace-nowrap">
+          <p className="text-sm text-subtle whitespace-nowrap">
             Mar 2026 – Present
           </p>
-          <p className="text-sm text-foreground/50">Jaipur, India (Hybrid)</p>
-          <ul className="mt-4 max-w-xl mx-auto space-y-2 text-left text-foreground/80 list-disc list-inside">
+          <p className="text-sm text-subtle">Jaipur, India (Hybrid)</p>
+          <ul className="mt-4 max-w-xl mx-auto space-y-2 text-left text-muted list-disc list-inside">
             <li>
               Sole full-stack owner of Gemora, a jewelry e-commerce platform.
             </li>

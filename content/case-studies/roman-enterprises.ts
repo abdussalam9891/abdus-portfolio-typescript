@@ -20,5 +20,6 @@ export const romanEnterprises: CaseStudy = {
     },
   ],
   liveUrl: "https://roman-liart.vercel.app",
+  role: "Design & build",
   featured: true,
 };

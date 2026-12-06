@@ -16,8 +16,10 @@ export const reisagri: CaseStudy = {
     {
       src: "/images/work/reisagri/hero.webp",
       alt: "REISAGRI Trading about page showing the agricultural supply chain hero section",
+      device: "desktop",
     },
   ],
   liveUrl: "https://reisagritrading.com",
+  role: "Brand, design & build",
   featured: true,
 };

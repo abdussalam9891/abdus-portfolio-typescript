@@ -6,8 +6,7 @@ import { FiEye } from "react-icons/fi";
 import { useReducedMotion } from "@/lib/reduced-motion";
 
 /**
- * Marks a browsing session as already counted. sessionStorage, like the
- * entry sequence's gate: one visitor reading six case studies is one visit,
+ * Marks a browsing session as already counted, in sessionStorage: one visitor reading six case studies is one visit,
  * but coming back tomorrow counts again.
  */
 const COUNTED_KEY = "visit-counted";

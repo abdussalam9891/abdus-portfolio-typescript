@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { DemoCredentials } from "@/components/ui/DemoCredentials";
 import { caseStudies, getCaseStudy } from "@/content/case-studies";
 import { getSkillIcon } from "@/lib/skill-icons";
+import { CONTACT } from "@/lib/contact";
 
 interface WorkDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -44,21 +45,21 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
       <CaseStudyHero caseStudy={caseStudy} />
 
       <CaseStudySection label="Problem" center>
-        <p className="mt-4 text-base sm:text-lg text-foreground/80 text-pretty">
+        <p className="mt-4 text-base sm:text-lg text-muted text-pretty">
           {caseStudy.problem}
         </p>
       </CaseStudySection>
 
       <CaseStudySection label="Approach" center>
-        <p className="mt-4 text-base sm:text-lg text-foreground/80 text-pretty">
+        <p className="mt-4 text-base sm:text-lg text-muted text-pretty">
           {caseStudy.approach}
         </p>
       </CaseStudySection>
 
-      <CaseStudyGallery images={caseStudy.images} />
+      <CaseStudyGallery images={caseStudy.images} liveUrl={caseStudy.liveUrl} />
 
       <CaseStudySection label="Outcome" center>
-        <p className="mt-4 text-base sm:text-lg text-foreground/80 text-pretty">
+        <p className="mt-4 text-base sm:text-lg text-muted text-pretty">
           {caseStudy.outcome}
         </p>
       </CaseStudySection>
@@ -79,7 +80,7 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
             <Button href={caseStudy.liveUrl}>Visit {caseStudy.clientName}</Button>
           </div>
           {caseStudy.liveNote && (
-            <p className="mx-auto mt-4 max-w-xl text-sm text-foreground/55 text-pretty">
+            <p className="mx-auto mt-4 max-w-xl text-sm text-subtle text-pretty">
               {caseStudy.liveNote}
             </p>
           )}
@@ -88,6 +89,21 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
           )}
         </CaseStudySection>
       )}
+
+      <section className="border-t border-line px-6 md:px-10 py-20 md:py-28">
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <h2 className="heading-display text-4xl md:text-6xl">
+            Need something <em>like this?</em>
+          </h2>
+          <p className="mt-4 max-w-md text-muted">
+            Tell me about your project on WhatsApp — I usually reply the same day.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Button href={CONTACT.whatsappHref}>Start a project</Button>
+            <Button href="/work" variant="ghost">More work</Button>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

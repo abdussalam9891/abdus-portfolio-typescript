@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { WorkGrid } from "@/components/sections/WorkGrid";
+import { WorkShowcase } from "@/components/sections/WorkShowcase";
 import { caseStudies } from "@/content/case-studies";
 
 export const metadata: Metadata = {
@@ -11,17 +11,20 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <main className="flex-1">
-      <div className="px-6 md:px-10 pt-8 md:pt-10 flex flex-col items-center text-center">
-        <h1 className="text-gradient-accent text-4xl md:text-6xl font-semibold">
-          Work
-        </h1>
-        <p className="mt-4 text-lg text-foreground/70 max-w-2xl">
-          Case studies from{" "}
-          <span className="text-accent-bright">freelance client work</span> and{" "}
-          <span className="text-accent-bright">solo-built products</span>.
-        </p>
-      </div>
-      <WorkGrid caseStudies={caseStudies} title="All case studies" />
+      <header className="px-6 md:px-10 pt-16 pb-20 md:pt-24 md:pb-28">
+        <div className="mx-auto max-w-6xl">
+          <p className="eyebrow">Work</p>
+          <h1 className="heading-display mt-4 text-5xl md:text-7xl max-w-4xl">
+            Client sites and products, <em>shipped end to end.</em>
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+            {caseStudies.length} projects — freelance client work and solo-built
+            products. Each one is live; open the case study for the problem, the
+            approach and the stack.
+          </p>
+        </div>
+      </header>
+      <WorkShowcase caseStudies={caseStudies} showHeader={false} />
     </main>
   );
 }

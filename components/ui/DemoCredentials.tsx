@@ -24,18 +24,18 @@ interface DemoCredentialsProps {
 export function DemoCredentials({ email, password, compact = false }: DemoCredentialsProps) {
   if (compact) {
     return (
-      <span className="relative z-[2] mt-2 block w-fit text-[11px] leading-relaxed text-foreground/45">
+      <span className="relative z-[2] mt-2 block w-fit text-[11px] leading-relaxed text-subtle">
         Demo login{" "}
-        <span className="text-foreground/70 select-all">{email}</span>
+        <span className="text-muted select-all">{email}</span>
         <span className="text-foreground/30"> · </span>
-        <span className="text-foreground/70 select-all">{password}</span>
+        <span className="text-muted select-all">{password}</span>
       </span>
     );
   }
 
   return (
     <div className="relative z-[2] mx-auto mt-6 w-full max-w-md space-y-2 text-left">
-      <p className="text-center text-[11px] uppercase tracking-widest text-foreground/40">
+      <p className="text-center text-[11px] uppercase tracking-widest text-subtle">
         Demo account
       </p>
       <CopyField label="Email" value={email} />
@@ -62,7 +62,7 @@ function CopyField({ label, value }: { label: string; value: string }) {
   return (
     <div className="surface-accent flex items-center justify-between gap-3 rounded-xl border px-4 py-3">
       <span className="min-w-0">
-        <span className="block text-[11px] uppercase tracking-widest text-foreground/40">
+        <span className="block text-[11px] uppercase tracking-widest text-subtle">
           {label}
         </span>
         <code className="block truncate text-sm text-foreground/85 select-all">
@@ -73,7 +73,7 @@ function CopyField({ label, value }: { label: string; value: string }) {
         type="button"
         onClick={copy}
         aria-label={copied ? `${label} copied` : `Copy ${label.toLowerCase()}`}
-        className="flex size-8 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent/[0.06] text-accent-bright transition-all duration-300 hover:border-accent/60 hover:bg-accent/15"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-accent-bright transition-all duration-300 hover:border-white/30 hover:bg-white/5"
       >
         {copied ? (
           <FiCheck className="size-4" aria-hidden="true" />

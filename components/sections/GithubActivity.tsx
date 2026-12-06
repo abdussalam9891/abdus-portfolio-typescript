@@ -83,13 +83,13 @@ export function GithubActivity({
       viewport={{ once: true, margin: "-80px" }}
       variants={fadeUp}
     >
-      <p className="text-lg text-foreground/80">
-        Total: <span className="text-accent-glow font-medium">{data.total}</span>{" "}
+      <p className="text-lg text-muted">
+        Total: <span className="text-foreground font-medium">{data.total}</span>{" "}
         contributions in the last year
       </p>
 
       <div className="mt-4 flex justify-center gap-2 overflow-x-auto pb-2">
-        <div className="flex shrink-0 flex-col gap-[3px] pt-[18px] text-xs text-foreground/50">
+        <div className="flex shrink-0 flex-col gap-[3px] pt-[18px] text-xs text-subtle">
           {Array.from({ length: 7 }).map((_, day) => (
             <div key={day} className="h-[10px] leading-[10px]">
               {WEEKDAY_ROW_LABELS[day] ?? ""}
@@ -98,7 +98,7 @@ export function GithubActivity({
         </div>
 
         <div className="shrink-0">
-          <div className="flex gap-[3px] text-xs text-foreground/50">
+          <div className="flex gap-[3px] text-xs text-subtle">
             {weeks.map((_, weekIndex) => (
               <div key={weekIndex} className="w-[10px] shrink-0 whitespace-nowrap">
                 {monthLabels.find((m) => m.weekIndex === weekIndex)?.label ?? ""}
@@ -132,12 +132,12 @@ export function GithubActivity({
           href={`https://github.com/${username}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm text-foreground/60 underline decoration-accent/40 underline-offset-4 transition-colors duration-300 hover:text-accent-bright"
+          className="text-sm text-muted underline decoration-white/30 underline-offset-4 transition-colors duration-300 hover:text-foreground"
         >
           @{username} on GitHub
         </a>
 
-        <div className="flex items-center gap-1 text-xs text-foreground/50">
+        <div className="flex items-center gap-1 text-xs text-subtle">
           Less
           {([0, 1, 2, 3, 4] as const).map((level) => (
             <div

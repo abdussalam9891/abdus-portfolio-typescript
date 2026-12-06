@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { BeamBorder } from "@/components/ui/BeamBorder";
 import { Button } from "@/components/ui/Button";
 import { useReducedMotion } from "@/lib/reduced-motion";
 import { fadeUp, staggerChildren } from "@/lib/motion";
@@ -22,7 +21,7 @@ export function AboutIntro() {
       <div className="flex flex-col items-center text-center gap-8">
         <motion.div
           variants={fadeUp}
-          className="relative w-40 h-40 md:w-56 md:h-56 shrink-0 rounded-full overflow-hidden bg-accent/5 shadow-[0_0_50px_-10px_rgb(34_197_94/0.6)]"
+          className="relative w-40 h-40 md:w-56 md:h-56 shrink-0 rounded-full overflow-hidden bg-surface"
         >
           <Image
             src="/images/about/abdus-salam.png"
@@ -32,7 +31,6 @@ export function AboutIntro() {
             className="object-cover"
             priority
           />
-          <BeamBorder glow duration={5} width={2} />
         </motion.div>
         <div className="flex flex-col items-center">
           <motion.p
@@ -43,28 +41,28 @@ export function AboutIntro() {
           </motion.p>
           <motion.h1
             variants={fadeUp}
-            className="text-gradient-accent text-4xl md:text-6xl font-semibold max-w-3xl"
+            className="heading-display text-5xl md:text-7xl max-w-3xl"
           >
             Abdus Salam
           </motion.h1>
          <motion.p
   variants={fadeUp}
-  className="mt-6 text-lg text-foreground/70 max-w-2xl"
+  className="mt-6 text-lg text-muted max-w-2xl"
 >
   I&apos;m a full-stack developer based in{" "}
   <span className="text-accent-bright">New Delhi</span>. I like taking
   ideas from a blank screen to something people can actually use —{" "}
-  <strong className="text-accent-glow font-semibold">
+  <strong className="text-foreground font-medium">
     design, code, database, deployment, and everything in between.
   </strong>
 </motion.p>
 
 <motion.p
   variants={fadeUp}
-  className="mt-4 text-lg text-foreground/70 max-w-2xl"
+  className="mt-4 text-lg text-muted max-w-2xl"
 >
   Outside my day job, I take on{" "}
-  <strong className="text-accent-glow font-semibold decoration-accent/50 underline underline-offset-4">
+  <strong className="text-foreground font-medium decoration-white/30 underline underline-offset-4">
     freelance projects
   </strong>{" "}
   and build my own stuff. If there&apos;s an idea I can turn into a real

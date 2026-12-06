@@ -23,7 +23,7 @@ function getServerSnapshot() {
  * user toggles it without reloading). Returns false during SSR/first paint
  * to avoid a hydration mismatch — components that gate whole animations on
  * this should treat that initial `false` as "unknown" rather than "motion
- * allowed" where it matters (see EntrySequence).
+ * allowed" where it matters.
  */
 export function useReducedMotion(): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);

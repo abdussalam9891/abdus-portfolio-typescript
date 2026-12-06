@@ -15,12 +15,12 @@ interface BadgeProps {
 export function Badge({ icon: Icon, variant = "subtle", children }: BadgeProps) {
   const styles =
     variant === "accent"
-      ? "border-accent/40 bg-accent/10 text-accent-bright hover:border-accent/70 hover:bg-accent/15"
-      : "border-accent/20 bg-accent/[0.04] text-foreground/70 hover:border-accent/45 hover:text-accent-soft";
+      ? "border-accent/30 bg-accent/10 text-accent-bright"
+      : "border-line bg-white/[0.02] text-muted";
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs uppercase tracking-wide transition-colors duration-300 ${styles}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] uppercase tracking-[0.12em] transition-colors duration-300 ${styles}`}
     >
       {Icon && <Icon className="size-3.5 shrink-0" aria-hidden="true" />}
       {children}
