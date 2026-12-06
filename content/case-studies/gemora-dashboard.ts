@@ -22,12 +22,18 @@ export const gemoraDashboard: CaseStudy = {
   outcome: "Live and in active use for order and content management.",
   images: [
     {
+      src: "/images/work/gemora-dashboard/login.webp",
+      alt: "Gemora admin console sign-in screen",
+    },
+    {
       src: "/images/work/gemora-dashboard/dark.webp",
       alt: "Gemora admin dashboard revenue chart and recent orders in dark mode",
+      device: "phone",
     },
     {
       src: "/images/work/gemora-dashboard/light.webp",
       alt: "Gemora admin dashboard revenue chart and recent orders in light mode",
+      device: "phone",
     },
   ],
   liveUrl: "https://jwelry-admin-dashboard.vercel.app/login",

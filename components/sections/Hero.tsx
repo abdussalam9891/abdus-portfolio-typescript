@@ -6,6 +6,9 @@ import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa6";
 import { FiArrowDown, FiDownload } from "react-icons/fi";
 import { Button } from "@/components/ui/Button";
+import { RevealText } from "@/components/motion/RevealText";
+import { SpinBadge } from "@/components/motion/SpinBadge";
+import { CountUp } from "@/components/motion/CountUp";
 import { useReducedMotion } from "@/lib/reduced-motion";
 import { fadeUp, staggerChildren } from "@/lib/motion";
 import { CONTACT } from "@/lib/contact";
@@ -13,9 +16,12 @@ import { caseStudies } from "@/content/case-studies";
 
 // Every figure here is derived from /content or is a plain description —
 // no invented metrics (see CLAUDE.md).
-const FACTS = [
-  { value: String(caseStudies.length), label: "Projects shipped and live" },
-  { value: "3", label: "Client industries: trade, travel, manufacturing" },
+const FACTS: { value: number | string; label: string }[] = [
+  { value: caseStudies.length, label: "Projects shipped and live" },
+  {
+    value: 6,
+    label: "Industries: hospitality, education, fitness, trade, travel, manufacturing",
+  },
   { value: "A–Z", label: "Design, build, domain, hosting and SEO — one person" },
 ];
 
@@ -39,13 +45,13 @@ export function Hero() {
             Available for new projects · New Delhi, India
           </motion.p>
 
-          <motion.h1
-            variants={fadeUp}
-            className="heading-display mt-8 text-[2.9rem] sm:text-6xl md:text-7xl lg:text-[5.5rem]"
-          >
-            Websites and web apps, designed, built and launched{" "}
-            <em>end to end.</em>
-          </motion.h1>
+          <RevealText
+            as="h1"
+            trigger="mount"
+            text="Websites and web apps, designed, built and launched"
+            muted="end to end."
+            className="mt-8 text-[2.9rem] sm:text-6xl md:text-7xl lg:text-[6rem]"
+          />
 
           <motion.p
             variants={fadeUp}
@@ -75,8 +81,12 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <motion.figure variants={fadeUp} className="hidden md:col-span-4 md:block">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface">
+        <motion.figure variants={fadeUp} className="relative hidden md:col-span-4 md:block">
+          <SpinBadge
+            text="Available for projects · Design · Build · Launch ·"
+            className="absolute -left-14 bottom-16 z-10"
+          />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface">
             <Image
               src="/images/about/abdus-salam.png"
               alt="Portrait of Abdus Salam"
@@ -100,7 +110,9 @@ export function Hero() {
         {FACTS.map((fact) => (
           <div key={fact.label} className="bg-background p-6 md:p-8">
             <dt className="sr-only">{fact.label}</dt>
-            <dd className="heading-display text-5xl">{fact.value}</dd>
+            <dd className="heading-display text-6xl">
+              {typeof fact.value === "number" ? <CountUp value={fact.value} /> : fact.value}
+            </dd>
             <dd className="mt-2 text-sm text-muted">{fact.label}</dd>
           </div>
         ))}

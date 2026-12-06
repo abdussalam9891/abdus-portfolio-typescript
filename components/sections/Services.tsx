@@ -1,3 +1,9 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { RevealText } from "@/components/motion/RevealText";
+import { useReducedMotion } from "@/lib/reduced-motion";
+import { fadeUp, staggerChildren } from "@/lib/motion";
 import { FiGlobe, FiShoppingBag, FiLayout, FiServer } from "react-icons/fi";
 import type { IconType } from "react-icons";
 
@@ -15,7 +21,7 @@ const SERVICES: Service[] = [
     icon: FiGlobe,
     title: "Business websites",
     body: "Multi-page sites that make a company look as credible online as it is in person — written, designed and built to bring in enquiries.",
-    example: "REISAGRI, Roman Enterprises",
+    example: "Hotel Sher-e-Bihar, Shatabdi, REISAGRI",
   },
   {
     icon: FiShoppingBag,
@@ -33,7 +39,7 @@ const SERVICES: Service[] = [
     icon: FiServer,
     title: "Launch & care",
     body: "Domain, DNS, hosting, email, SEO basics and performance — set up properly, so the site is fast and findable from day one.",
-    example: "Every project above",
+    example: "shatabdigaya.com, indovalleypublicschool.in",
   },
 ];
 
@@ -57,26 +63,36 @@ const STEPS = [
 ];
 
 export function Services() {
+  const reduced = useReducedMotion();
+
   return (
     <section className="border-t border-line px-6 md:px-10 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <p className="eyebrow">What I do</p>
-        <h2 className="heading-display mt-4 max-w-3xl text-4xl md:text-6xl">
-          One developer for the whole job, <em>idea to live site.</em>
-        </h2>
+        <RevealText
+          text="One developer for the whole job,"
+          muted="idea to live site."
+          className="mt-4 max-w-4xl text-5xl md:text-7xl"
+        />
 
-        <ul className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+        <motion.ul
+          className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2"
+          initial={reduced ? "visible" : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+          variants={staggerChildren}
+        >
           {SERVICES.map(({ icon: Icon, title, body, example }) => (
-            <li key={title} className="flex flex-col bg-background p-8 md:p-10">
+            <motion.li key={title} variants={fadeUp} className="flex flex-col bg-background p-8 md:p-10">
               <Icon className="size-5 text-accent-bright" aria-hidden="true" />
-              <h3 className="mt-6 text-xl font-medium tracking-tight">{title}</h3>
+              <h3 className="heading-display mt-6 text-3xl">{title}</h3>
               <p className="mt-3 leading-relaxed text-muted">{body}</p>
               <p className="mt-auto pt-6 text-xs text-subtle">
                 Seen in: <span className="text-muted">{example}</span>
               </p>
-            </li>
+            </motion.li>
           ))}
-        </ul>
+        </motion.ul>
 
         <div className="mt-24">
           <p className="eyebrow">How it works</p>
@@ -86,7 +102,7 @@ export function Services() {
                 <span className="font-mono text-xs text-subtle">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="heading-display mt-3 text-3xl">{step.title}</h3>
+                <h3 className="heading-display mt-3 text-4xl">{step.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{step.body}</p>
               </li>
             ))}

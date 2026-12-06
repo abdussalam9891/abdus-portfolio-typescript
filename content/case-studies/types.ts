@@ -1,3 +1,14 @@
+export interface CaseStudyImage {
+  src: string;
+  alt: string;
+  device?: "phone" | "desktop";
+  /** CSS aspect-ratio of a desktop capture, when it isn't the standard 1466 / 734. */
+  aspect?: string;
+}
+
+/** Aspect ratio of the standard desktop capture. */
+export const DEFAULT_DESKTOP_ASPECT = "1466 / 734";
+
 export interface CaseStudy {
   slug: string;
   clientName: string;
@@ -9,11 +20,12 @@ export interface CaseStudy {
   outcome: string; // status/result — live traffic, delivered, client type
   /**
    * Screenshots, first one is the cover. `device` picks the frame they are
-   * shown in: most shots are phone captures (tall), so "phone" is the
-   * default; set "desktop" for a wide browser-width capture. Crop browser
-   * chrome and phone status bars out of the file itself.
+   * shown in: "desktop" (the default) is a browser-width capture — the
+   * standard capture is 1466×734, so `aspect` defaults to that; "phone" is a
+   * tall mobile capture. Crop browser chrome, scrollbars and phone status
+   * bars out of the file itself.
    */
-  images: { src: string; alt: string; device?: "phone" | "desktop" }[];
+  images: CaseStudyImage[];
   liveUrl?: string;
   /**
    * Caveat shown alongside the live link — a feature that's currently paused,

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { LiveSiteLink } from "@/components/ui/LiveSiteLink";
 import { ProjectVisual } from "@/components/sections/ProjectVisual";
+import { RevealText } from "@/components/motion/RevealText";
 import { useReducedMotion } from "@/lib/reduced-motion";
 import { fadeUp } from "@/lib/motion";
 import type { CaseStudy } from "@/content/case-studies";
@@ -34,9 +35,11 @@ export function WorkShowcase({ caseStudies, showHeader = true }: WorkShowcasePro
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow">Selected work</p>
-            <h2 className="heading-display mt-4 text-4xl md:text-6xl max-w-2xl">
-              Real projects, <em>live and in use.</em>
-            </h2>
+            <RevealText
+              text="Real projects,"
+              muted="live and in use."
+              className="mt-4 max-w-3xl text-5xl md:text-7xl"
+            />
           </div>
           <Link
             href="/work"
@@ -77,7 +80,7 @@ export function WorkShowcase({ caseStudies, showHeader = true }: WorkShowcasePro
                   <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
                   {caseStudy.category}
                 </p>
-                <h3 className="heading-display mt-4 text-3xl md:text-5xl">
+                <h3 className="heading-display mt-4 text-4xl md:text-6xl">
                   <Link href={`/work/${caseStudy.slug}`} className="hover:text-muted transition-colors">
                     {caseStudy.clientName}
                   </Link>

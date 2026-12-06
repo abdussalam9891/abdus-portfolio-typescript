@@ -6,7 +6,7 @@ This file is project memory for Claude Code. Read this before making changes. Ke
 
 A personal portfolio site for Abdus Salam, a full-stack developer based in New Delhi, India, working a full-time remote dev job while freelancing on the side. The site has **two audiences simultaneously**: freelance clients deciding whether to hire him for a project, and potential employers evaluating him for a role. It must work for both without feeling schizophrenic — case studies do the work for the freelance audience, the About page and skills section do the work for the employer audience.
 
-Visual direction (premium redesign, December 2026): **quiet, editorial, dark.** Typography and spacing do the work — Instrument Serif for display headings, Geist for everything else, a neutral near-black ground, hairline borders, and the green accent reserved for the primary action and a few small signals. The earlier animation-heavy direction (scripted entry gate, ambient music, border beams, glows, gradient text, Bob Marley cover art, rotating anime/celebrity quotes) was removed because it read as a template and put friction between a client and the work. Motion is now subtle: short fade-ups on scroll and small hover lifts.
+Visual direction (premium redesign, December 2026): **editorial, dark, motion modelled on imperialmilestone.com.** Funnel Display (regular weight, -3% tracking) for display headings, Inter for everything else, a neutral near-black ground, hairline borders, and the green accent reserved for the primary action and a few small signals. The earlier animation-heavy direction (scripted entry gate, ambient music, border beams, glows, gradient text, Bob Marley cover art, rotating anime/celebrity quotes) was removed because it read as a template and put friction between a client and the work. Motion now follows Imperial Milestone's patterns (see "Animation philosophy").
 
 ## Tech stack (non-negotiable)
 
@@ -25,19 +25,20 @@ Visual direction (premium redesign, December 2026): **quiet, editorial, dark.** 
   /(site)
     /page.tsx                 → Home
     /work
-      /page.tsx                → Case study grid (all 6)
+      /page.tsx                → All case studies (10)
       /[slug]/page.tsx          → Individual case study detail
     /about/page.tsx
     /contact/page.tsx
     /setup/page.tsx             → Editor + extensions, rendered from /content/setup.ts
     /gear/page.tsx              → Hardware — route exists, content deliberately empty
     /privacy/page.tsx           → Privacy policy, rendered from /content/privacy.ts
-    /layout.tsx                 → Root layout: fonts (Geist, Geist Mono, Instrument Serif), Nav, Footer
+    /layout.tsx                 → Root layout: fonts (Funnel Display, Inter, Geist Mono), Nav, Footer
   /api
     /contact/route.ts           → POST, contact form → Resend
     /views/route.ts             → GET/POST, the footer's visit total (see "Visit counter")
 /components
   /ui                            → Buttons, badges, nav, generic primitives
+  /motion                       → RevealText, ScrollFillText, Marquee, SpinBadge, CountUp
   /ui
     DeviceFrame.tsx             → PhoneFrame / BrowserFrame around screenshots
   /sections
@@ -59,6 +60,7 @@ Visual direction (premium redesign, December 2026): **quiet, editorial, dark.** 
     dropwatch.ts
     gemora-storefront.ts
     gemora-dashboard.ts
+    sher-e-bihar.ts, shatabdi.ts, ivps.ts, vikings.ts
   /case-studies/index.ts        → exports typed array, single source of truth for /work grid + detail pages
   setup.ts                      → editor/extension list; exports the SetupSection type that gear.ts reuses
   gear.ts                       → hardware list, empty until real kit is supplied; hasGearContent gates the footer link
@@ -85,7 +87,7 @@ export interface CaseStudy {
   approach: string;          // what Abdus actually built/decided, 2-4 sentences
   techStack: string[];
   outcome: string;           // status/result — live traffic, delivered, client type
-  images: { src: string; alt: string }[];
+  images: CaseStudyImage[];  // { src, alt, device?: "desktop" | "phone", aspect? }
   liveUrl?: string;
   featured: boolean;         // controls home page condensed grid
 }
@@ -95,15 +97,20 @@ Do not invent metrics (traffic numbers, conversion rates) that weren't provided.
 
 ## Animation philosophy
 
-1. **Subtle and optional.** Fade-ups on section enter and small hover lifts. No intro gate, no sound, no looping glows or beams, no typewriter text.
-2. **Content is never hidden waiting for an animation.** Contact details and the contact form render visible; anything that fades in must already be readable by the time a normal scroll reaches it.
-3. **`prefers-reduced-motion` is mandatory.** Every Framer Motion variant checks it via `lib/reduced-motion.ts`.
-4. **Performance budget:** Lighthouse mobile performance ≥ 90 on the homepage. `next/image` for every image.
-5. **Case study pages stay calm.** Don't animate body copy.
+Modelled on imperialmilestone.com (GSAP there; Framer Motion here):
+
+1. **Masked word reveals** on display headings (`components/motion/RevealText`) — on load for page titles, on scroll-in for section headings.
+2. **Scroll-scrubbed text fill** (`ScrollFillText`) for the About statement — words go from dim to white as you scroll.
+3. **Oversized marquee** (`Marquee`) that drifts and is pushed by scroll. Its words must stay true to /content (kinds of clients).
+4. **Rotating circular badge** (`SpinBadge`) turned by scroll, **count-up numbers** (`CountUp`), **parallax device frames** in `ProjectVisual`.
+5. **No intro gate, no sound, no looping glows or beams.** Content is never hidden waiting for an animation — contact details and the form render visible.
+6. **`prefers-reduced-motion` is mandatory.** Every motion component checks `lib/reduced-motion.ts` and renders static.
+7. **Performance budget:** Lighthouse mobile performance ≥ 90 on the homepage. `next/image` for every image.
+8. **Case study pages stay calm.** Don't animate body copy.
 
 ## Screenshots
 
-Screenshots live in `/public/images/work/{slug}/` and are shown inside `PhoneFrame` / `BrowserFrame`, never raw. Crop browser chrome (tabs, bookmarks bar, scrollbar) and phone status bars out of the file itself. Mark wide captures `device: "desktop"` in the case study and add their natural aspect ratio to `DESKTOP_ASPECTS` in `ProjectVisual.tsx` and `CaseStudyGallery.tsx`.
+Screenshots live in `/public/images/work/{slug}/` and are shown inside `PhoneFrame` / `BrowserFrame`, never raw. Crop browser chrome (tabs, bookmarks bar, scrollbar), any captured mouse cursor and phone status bars out of the file itself. The standard capture is a 1466×734 desktop viewport — images default to `device: "desktop"` with that aspect; set `device: "phone"` for mobile captures and `aspect` for any other desktop size. The first desktop image is the card cover; a phone image, if any, overlaps it. Avoid screenshots with close-ups of students (school sites) or named private individuals.
 
 ## Visit counter
 

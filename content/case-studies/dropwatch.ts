@@ -23,12 +23,18 @@ export const dropwatch: CaseStudy = {
   outcome: "Live and functional at get-dropwatch.vercel.app.",
   images: [
     {
+      src: "/images/work/dropwatch/landing.webp",
+      alt: "DropWatch landing page — Never miss a price drop",
+    },
+    {
       src: "/images/work/dropwatch/home.webp",
-      alt: "DropWatch homepage with the product URL tracker and tracked products list",
+      alt: "DropWatch tracked products list on mobile",
+      device: "phone",
     },
     {
       src: "/images/work/dropwatch/price-history.webp",
-      alt: "DropWatch price history chart for a tracked product",
+      alt: "DropWatch price history chart on mobile",
+      device: "phone",
     },
   ],
   liveUrl: "https://get-dropwatch.vercel.app",

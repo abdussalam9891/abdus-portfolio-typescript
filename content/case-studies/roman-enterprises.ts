@@ -15,11 +15,24 @@ export const romanEnterprises: CaseStudy = {
     "Live at their production domain, serving both retail craftspeople and manufacturing clients.",
   images: [
     {
+      src: "/images/work/roman-enterprises/home.webp",
+      alt: "Roman Enterprises homepage hero — Precision at the edge",
+    },
+    {
+      src: "/images/work/roman-enterprises/products.webp",
+      alt: "Roman Enterprises product range — professional edge paint and edge filler & primer",
+    },
+    {
+      src: "/images/work/roman-enterprises/applications.webp",
+      alt: "Roman Enterprises applications grid — belts, briefcases, small leather goods, industrial manufacturing",
+    },
+    {
       src: "/images/work/roman-enterprises/hero.webp",
-      alt: "Roman Enterprises homepage showing the leather edge finishing hero section",
+      alt: "Roman Enterprises homepage on mobile",
+      device: "phone",
     },
   ],
   liveUrl: "https://roman-liart.vercel.app",
   role: "Design & build",
-  featured: true,
+  featured: false,
 };

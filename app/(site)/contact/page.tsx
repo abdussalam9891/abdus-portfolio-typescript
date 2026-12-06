@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactBlock } from "@/components/sections/ContactBlock";
+import { RevealText } from "@/components/motion/RevealText";
 
 export const metadata: Metadata = {
   title: "Contact — Abdus Salam",
@@ -12,9 +13,13 @@ export default function ContactPage() {
       <header className="px-6 md:px-10 pt-16 md:pt-24">
         <div className="mx-auto max-w-6xl">
           <p className="eyebrow">Contact</p>
-          <h1 className="heading-display mt-4 text-5xl md:text-7xl max-w-4xl">
-            Let&apos;s build <em>something good.</em>
-          </h1>
+          <RevealText
+            as="h1"
+            trigger="mount"
+            text="Let's build"
+            muted="something good."
+            className="mt-4 max-w-4xl text-5xl md:text-8xl"
+          />
         </div>
       </header>
       <ContactBlock showHeading={false} />

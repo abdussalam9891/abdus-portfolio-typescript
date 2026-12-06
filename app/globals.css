@@ -46,8 +46,8 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-surface-2: var(--surface-2);
-  --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-instrument-serif);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-funnel-display);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -55,9 +55,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   /* Was Arial — the create-next-app default, which silently overrode the
-     Geist font loaded in layout.tsx. */
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  font-feature-settings: "ss01", "cv11";
+     font loaded in layout.tsx. */
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01";
   text-rendering: optimizeLegibility;
   transition: background-color 0.2s ease, color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
@@ -126,20 +126,29 @@ body::before {
    on purpose — type, spacing and one accent do the work.
 --------------------------------------------------------------------------- */
 @layer components {
-  /* Display headings — Instrument Serif. The serif carries the "designed"
-     feel; Geist does everything else. */
+  /* Display headings — Funnel Display, regular weight, tracked in hard
+     (-3%) the way imperialmilestone.com sets it. Inter does everything else. */
   .heading-display {
-    font-family: var(--font-display), ui-serif, Georgia, serif;
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
     font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
     color: var(--foreground);
     text-wrap: balance;
   }
 
-  .heading-display em {
-    font-style: italic;
-    color: var(--muted);
+  /* The de-emphasised half of a headline: same face, dimmer. */
+  .heading-display em,
+  .heading-display .muted {
+    font-style: normal;
+    color: var(--subtle);
+  }
+
+  /* Infinite marquee track — see components/ui/Marquee.tsx. */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
   }
 
   /* Small uppercase section label: "01 — Selected work". */
@@ -234,7 +243,17 @@ body::before {
   }
 }
 
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
   .btn-premium:hover,
   .btn-premium:active {
     transform: none;

@@ -14,8 +14,17 @@ export const gemoraStorefront: CaseStudy = {
   outcome: "Live storefront in production.",
   images: [
     {
+      src: "/images/work/gemora-storefront/home.webp",
+      alt: "Gemora storefront homepage with the wedding collection banner",
+    },
+    {
+      src: "/images/work/gemora-storefront/campaign.webp",
+      alt: "Gemora storefront campaign banner — Designed to shine with you",
+    },
+    {
       src: "/images/work/gemora-storefront/hero.webp",
-      alt: "Gemora storefront showing the jewelry shop-by-style product grid",
+      alt: "Gemora shop-by-style product grid on mobile",
+      device: "phone",
     },
   ],
   liveUrl: "https://gemora-jwelry.vercel.app",

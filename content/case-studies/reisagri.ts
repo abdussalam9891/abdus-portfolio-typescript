@@ -15,8 +15,16 @@ export const reisagri: CaseStudy = {
   images: [
     {
       src: "/images/work/reisagri/hero.webp",
-      alt: "REISAGRI Trading about page showing the agricultural supply chain hero section",
-      device: "desktop",
+      alt: "REISAGRI Trading about page hero — Building trusted agricultural supply chains worldwide",
+      aspect: "1385 / 544",
+    },
+    {
+      src: "/images/work/reisagri/products.webp",
+      alt: "REISAGRI product list — basmati and non-basmati rice, wheat, sugar, maize, pulses",
+    },
+    {
+      src: "/images/work/reisagri/values.webp",
+      alt: "REISAGRI values section — transparent communication, reliable delivery, long-term partnerships",
     },
   ],
   liveUrl: "https://reisagritrading.com",

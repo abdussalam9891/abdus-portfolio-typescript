@@ -58,3 +58,21 @@ export const slideInLeft: Variants = {
     transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] },
   },
 };
+
+/**
+ * Masked word reveal for display headings (RevealText): each word sits in an
+ * overflow-hidden box and slides up into it — the heading entrance used on
+ * imperialmilestone.com, which this site's motion is modelled on.
+ */
+export const wordRevealContainer: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
+};
+
+export const wordReveal: Variants = {
+  hidden: { y: "105%" },
+  visible: {
+    y: "0%",
+    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
+  },
+};

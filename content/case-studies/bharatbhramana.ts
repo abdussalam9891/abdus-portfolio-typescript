@@ -15,11 +15,24 @@ export const bharatbhramana: CaseStudy = {
   outcome: "Live in production, handling real customer inquiries via WhatsApp.",
   images: [
     {
+      src: "/images/work/bharatbhramana/home.webp",
+      alt: "BharatBhramana homepage hero — Less noise, more journey",
+    },
+    {
+      src: "/images/work/bharatbhramana/trips.webp",
+      alt: "BharatBhramana tour packages — Golden Triangle, Kerala, Goa, Manali",
+    },
+    {
+      src: "/images/work/bharatbhramana/why.webp",
+      alt: "BharatBhramana why-choose-us section",
+    },
+    {
       src: "/images/work/bharatbhramana/hero.webp",
-      alt: "BharatBhramana homepage showing the private car and driver booking hero section",
+      alt: "BharatBhramana homepage on mobile",
+      device: "phone",
     },
   ],
   liveUrl: "https://bharat-bharman.vercel.app",
   role: "Design & build",
-  featured: true,
+  featured: false,
 };

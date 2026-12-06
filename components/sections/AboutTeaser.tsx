@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { ScrollFillText } from "@/components/motion/ScrollFillText";
 
 export function AboutTeaser() {
   return (
@@ -8,11 +9,10 @@ export function AboutTeaser() {
           <p className="eyebrow">About</p>
         </div>
         <div className="md:col-span-8">
-          <p className="heading-display text-3xl leading-[1.2] md:text-5xl md:leading-[1.15]">
-            I&apos;m a full-stack developer in New Delhi. I like taking an idea
-            from <em>&ldquo;what if we built this?&rdquo;</em> to something
-            real, live and in use.
-          </p>
+          <ScrollFillText
+            text="I'm a full-stack developer in New Delhi. I like taking an idea from “what if we built this?” to something real, live and in use — for hotels, schools, gyms and growing businesses."
+            className="text-4xl leading-[1.12] md:text-6xl md:leading-[1.08]"
+          />
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
             Alongside a full-time development role, I work with a small number
             of freelance clients at a time — so each project gets direct

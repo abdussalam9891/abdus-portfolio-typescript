@@ -46,7 +46,7 @@ export function ContactBlock({ showHeading = true }: { showHeading?: boolean }) 
             <>
               <p className="eyebrow">Contact</p>
               <h2 className="heading-display mt-4 text-5xl md:text-7xl">
-                Have a project <em>in mind?</em>
+                Have a project <span className="muted">in mind?</span>
               </h2>
             </>
           )}

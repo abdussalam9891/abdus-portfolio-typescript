@@ -5,15 +5,24 @@ import { bharatbhramana } from "./bharatbhramana";
 import { dropwatch } from "./dropwatch";
 import { gemoraStorefront } from "./gemora-storefront";
 import { gemoraDashboard } from "./gemora-dashboard";
+import { sherEBihar } from "./sher-e-bihar";
+import { shatabdi } from "./shatabdi";
+import { ivps } from "./ivps";
+import { vikings } from "./vikings";
 
-export type { CaseStudy };
+export type { CaseStudy, CaseStudyImage } from "./types";
+export { DEFAULT_DESKTOP_ASPECT } from "./types";
 
 // Order is display order, strongest first. The home page shows the
 // `featured` ones (client work leads — that is who the home page is for);
 // /work shows all of them.
 export const caseStudies: CaseStudy[] = [
-  gemoraDashboard,
+  sherEBihar,
+  shatabdi,
   reisagri,
+  vikings,
+  gemoraDashboard,
+  ivps,
   romanEnterprises,
   bharatbhramana,
   gemoraStorefront,

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Funnel_Display, Geist_Mono, Inter } from "next/font/google";
 import { Nav } from "@/components/ui/Nav";
 import { Footer } from "@/components/ui/Footer";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Body text. Inter, as on imperialmilestone.com, which this type pairing is
+// modelled on.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -14,13 +16,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Display face for headings only. One weight, plus italic for the
-// de-emphasised half of a headline ("Websites that <em>work</em>").
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+// Display face for headings: Funnel Display, set light and tightly tracked.
+const funnelDisplay = Funnel_Display({
+  variable: "--font-funnel-display",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: "variable",
 });
 
 export const metadata: Metadata = {
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} ${funnelDisplay.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Nav />
