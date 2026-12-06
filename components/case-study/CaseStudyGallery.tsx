@@ -19,7 +19,9 @@ export function CaseStudyGallery({ caseStudy }: { caseStudy: CaseStudy }) {
   return (
     <section className="border-t border-line px-6 md:px-10 py-14 md:py-20">
       <div className="mx-auto max-w-6xl">
-        <DeviceScene caseStudy={caseStudy} size="hero" priority />
+        <div className="section-dark rounded-[28px] p-3 md:rounded-[36px] md:p-5">
+          <DeviceScene caseStudy={caseStudy} size="hero" priority />
+        </div>
 
         {pages.length > 0 && (
           <div className="mt-20 md:mt-28">

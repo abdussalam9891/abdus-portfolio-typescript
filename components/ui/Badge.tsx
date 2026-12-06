@@ -14,7 +14,7 @@ interface BadgeProps {
 export function Badge({ icon: Icon, variant = "subtle", children }: BadgeProps) {
   const styles =
     variant === "accent"
-      ? "border-foreground bg-foreground text-white"
+      ? "border-foreground bg-foreground text-background"
       : "border-line bg-black/[0.02] text-muted";
 
   return (

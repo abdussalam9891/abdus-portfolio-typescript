@@ -5,8 +5,10 @@
    hard-coded colours, so this block is the single place to retune them. */
 :root {
   color-scheme: light;
-  /* Light, neutral palette modelled on imperialmilestone.com: a soft grey
-     page, white cards, near-black type and black as the only "accent".
+  /* Palette measured from imperialmilestone.com: soft grey (#f5f5f5) and
+     white light sections alternating with large black (#000/#0a0a0a)
+     sections, graphite cards on the dark ones, near-black type and black as
+     the only "accent". See .section-dark below for the dark half.
      No green anywhere — the accent vars are kept as names so components
      don't change, but they all resolve to ink. */
   --background: #f5f5f5;
@@ -143,6 +145,31 @@ body::before {
     color: var(--subtle);
   }
 
+  /* Dark section — the black half of Imperial Milestone's rhythm. Re-points
+     the colour vars inside it, so every component (type, borders, cards,
+     buttons, device panels) flips without its own dark styles. Used as a
+     rounded panel inset from the page edge, and full-bleed for the footer. */
+  .section-dark {
+    --background: #0a0a0a;
+    --foreground: #ffffff;
+    --muted: rgb(255 255 255 / 0.62);
+    --subtle: rgb(255 255 255 / 0.4);
+    --line: rgb(255 255 255 / 0.12);
+    --line-strong: rgb(255 255 255 / 0.22);
+    --surface: #1a1b1d;
+    --surface-2: #222326;
+    --accent: #ffffff;
+    --accent-bright: #ffffff;
+    --accent-soft: #e5e5e5;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  .section-dark ::selection {
+    background: #ffffff;
+    color: #0a0a0a;
+  }
+
   /* Infinite marquee track — see components/ui/Marquee.tsx. */
   .marquee-track {
     display: flex;
@@ -197,11 +224,11 @@ body::before {
   /* Primary: solid black pill, white text — as on imperialmilestone.com. */
   .btn-primary {
     background-color: var(--foreground);
-    color: #ffffff;
+    color: var(--background);
   }
 
   .btn-premium.btn-primary:hover {
-    background-color: #333333;
+    opacity: 0.82;
   }
 
   /* Ghost: hairline, neutral. */

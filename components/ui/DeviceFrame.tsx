@@ -22,7 +22,7 @@ interface FrameProps {
 export function PhoneFrame({ image, sizes, aspect, className = "", priority = false }: FrameProps) {
   return (
     <div
-      className={`relative rounded-[2.1rem] bg-[#0d0d0d] p-[7px] shadow-[0_30px_60px_-24px_rgb(0_0_0/0.35)] ring-1 ring-black/10 ${className}`}
+      className={`relative rounded-[2.1rem] bg-[#0d0d0d] p-[7px] shadow-[0_30px_60px_-24px_rgb(0_0_0/0.35)] ring-1 ring-line-strong ${className}`}
     >
       <div className="relative overflow-hidden rounded-[1.7rem] bg-surface-2" style={{ aspectRatio: aspect }}>
         <Image src={image.src} alt={image.alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
@@ -39,7 +39,7 @@ export function PhoneFrame({ image, sizes, aspect, className = "", priority = fa
 export function TabletFrame({ image, sizes, aspect, className = "", priority = false }: FrameProps) {
   return (
     <div
-      className={`relative rounded-[1.6rem] bg-[#0d0d0d] p-[10px] shadow-[0_30px_60px_-24px_rgb(0_0_0/0.35)] ring-1 ring-black/10 ${className}`}
+      className={`relative rounded-[1.6rem] bg-[#0d0d0d] p-[10px] shadow-[0_30px_60px_-24px_rgb(0_0_0/0.35)] ring-1 ring-line-strong ${className}`}
     >
       <span aria-hidden="true" className="absolute left-1/2 top-[3px] size-[4px] -translate-x-1/2 rounded-full bg-white/20" />
       <div className="relative overflow-hidden rounded-[0.9rem] bg-surface-2" style={{ aspectRatio: aspect }}>
@@ -74,7 +74,7 @@ export function BrowserFrame({
           <span className="size-2.5 rounded-full bg-black/15" />
         </span>
         {host && (
-          <span className="mx-auto truncate rounded-md bg-black/5 px-3 py-0.5 text-[10px] text-subtle">
+          <span className="mx-auto truncate rounded-md bg-black/5 px-3 py-0.5 text-[10px] text-[#8c8c8c]">
             {host}
           </span>
         )}

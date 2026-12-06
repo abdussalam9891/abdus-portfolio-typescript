@@ -3,7 +3,7 @@ import { ScrollFillText } from "@/components/motion/ScrollFillText";
 
 export function AboutTeaser() {
   return (
-    <section className="border-t border-line px-6 md:px-10 py-24 md:py-32">
+    <section className="section-dark mx-2 rounded-[28px] px-6 py-24 md:mx-4 md:rounded-[36px] md:px-10 md:py-36">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-12">
         <div className="md:col-span-4">
           <p className="eyebrow">About</p>

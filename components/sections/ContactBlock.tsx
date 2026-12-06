@@ -37,7 +37,7 @@ export function ContactBlock({ showHeading = true }: { showHeading?: boolean }) 
     <section
       id="contact"
       className={`scroll-mt-24 px-6 md:px-10 ${
-        showHeading ? "border-t border-line py-24 md:py-32" : "pt-12 pb-24 md:pb-32"
+        showHeading ? "py-28 md:py-36" : "pt-12 pb-24 md:pb-32"
       }`}
     >
       <div className="mx-auto grid max-w-6xl gap-16 md:grid-cols-12">

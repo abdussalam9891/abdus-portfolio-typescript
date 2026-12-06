@@ -6,7 +6,7 @@ This file is project memory for Claude Code. Read this before making changes. Ke
 
 A personal portfolio site for Abdus Salam, a full-stack developer based in New Delhi, India, working a full-time remote dev job while freelancing on the side. The site has **two audiences simultaneously**: freelance clients deciding whether to hire him for a project, and potential employers evaluating him for a role. It must work for both without feeling schizophrenic — case studies do the work for the freelance audience, the About page and skills section do the work for the employer audience.
 
-Visual direction (premium redesign, December 2026): **modelled on imperialmilestone.com — type, colour and motion.** Funnel Display (regular weight, -3% tracking) for display headings, Inter for everything else, a light grey page (#f5f5f5), white cards, near-black type, hairline borders and solid black buttons. **No green, and no other brand colour** — the client asked for it removed; the `--accent*` vars exist only as names and resolve to ink. The earlier animation-heavy direction (scripted entry gate, ambient music, border beams, glows, gradient text, Bob Marley cover art, rotating anime/celebrity quotes) was removed because it read as a template and put friction between a client and the work. Motion now follows Imperial Milestone's patterns (see "Animation philosophy").
+Visual direction (premium redesign, December 2026): **modelled on imperialmilestone.com — type, colour and motion.** Funnel Display (regular weight, -3% tracking) for display headings, Inter for everything else. Colour follows Imperial's rhythm: light grey (#f5f5f5) and white sections alternating with large black rounded panels (`.section-dark`: Work, About, the case-study device scene) and a black footer; graphite cards on dark, hairline borders, solid black/white buttons. **No green, and no other brand colour** — the client asked for it removed; the `--accent*` vars exist only as names and resolve to ink. The earlier animation-heavy direction (scripted entry gate, ambient music, border beams, glows, gradient text, Bob Marley cover art, rotating anime/celebrity quotes) was removed because it read as a template and put friction between a client and the work. Motion now follows Imperial Milestone's patterns (see "Animation philosophy").
 
 ## Tech stack (non-negotiable)
 
@@ -16,7 +16,7 @@ Visual direction (premium redesign, December 2026): **modelled on imperialmilest
 - GSAP is still a dependency but no longer imported anywhere (it powered the removed entry sequence) — safe to `npm uninstall gsap`
 - Deployed to Vercel, subdomain only, no custom domain (`*.vercel.app`)
 - No Three.js / WebGL / 3D — explicitly out of scope. The brief is "heavy 2D motion," not a 3D world.
-- **One light theme only** (Imperial Milestone's palette). No dark palette, no theme toggle, no `prefers-color-scheme` switching. Colours live as CSS vars on `:root` in `app/globals.css` — retune them there, and keep components reading the vars rather than hard-coding colours.
+- **One theme** (Imperial Milestone's palette): light sections plus `.section-dark` panels, which re-point the colour vars locally — use that class for any black section instead of hard-coding dark colours. No dark palette, no theme toggle, no `prefers-color-scheme` switching. Colours live as CSS vars on `:root` in `app/globals.css` — retune them there, and keep components reading the vars rather than hard-coding colours.
 
 ## Folder structure
 

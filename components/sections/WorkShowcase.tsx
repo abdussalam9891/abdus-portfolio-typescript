@@ -22,7 +22,7 @@ export function WorkShowcase({ caseStudies, showHeader = true }: WorkShowcasePro
   return (
     <section
       id="work"
-      className={`scroll-mt-24 px-6 md:px-10 ${showHeader ? "py-24 md:py-32" : "pb-24 md:pb-32"}`}
+      className="section-dark mx-2 scroll-mt-20 rounded-[28px] px-6 py-24 md:mx-4 md:rounded-[36px] md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-6xl">
         {showHeader && (

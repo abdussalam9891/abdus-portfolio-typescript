@@ -51,7 +51,7 @@ const SERVICES: Service[] = [
 
 export function Services() {
   return (
-    <section className="px-6 md:px-10 pt-16 pb-28 md:pt-20 md:pb-40">
+    <section className="px-6 md:px-10 py-28 md:py-40">
       <div className="mx-auto max-w-6xl">
         <p className="eyebrow">What I do</p>
         <RevealText
