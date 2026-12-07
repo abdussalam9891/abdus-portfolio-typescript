@@ -106,7 +106,7 @@ body::before {
 }
 
 /* Safety net for plain CSS transitions/animations (hover states, etc.) that
-   sit outside the Framer Motion / GSAP reduced-motion checks in JS. */
+   sit outside the Framer Motion reduced-motion checks in JS. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

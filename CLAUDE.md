@@ -13,7 +13,7 @@ Visual direction (premium redesign, December 2026): **modelled on imperialmilest
 - Next.js 14+, App Router, TypeScript strict mode
 - Tailwind CSS
 - Framer Motion — scroll-triggered reveals, page transitions, hover/micro-interactions
-- GSAP is still a dependency but no longer imported anywhere (it powered the removed entry sequence) — safe to `npm uninstall gsap`
+- No GSAP: it powered the removed entry sequence and was uninstalled. Don't re-add it; Framer Motion covers all motion
 - Deployed to Vercel, subdomain only, no custom domain (`*.vercel.app`)
 - No Three.js / WebGL / 3D — explicitly out of scope. The brief is "heavy 2D motion," not a 3D world.
 - **One theme** (Imperial Milestone's palette): light sections plus `.section-dark` panels, which re-point the colour vars locally — use that class for any black section instead of hard-coding dark colours. No dark palette, no theme toggle, no `prefers-color-scheme` switching. Colours live as CSS vars on `:root` in `app/globals.css` — retune them there, and keep components reading the vars rather than hard-coding colours.

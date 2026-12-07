@@ -7,7 +7,6 @@ Personal portfolio site for Abdus Salam, a full-stack developer based in New Del
 - Next.js (App Router, TypeScript strict mode)
 - Tailwind CSS
 - Framer Motion for scroll reveals, page transitions, and micro-interactions
-- GSAP + ScrollTrigger for the scripted entry sequence
 
 ## Getting started
 
