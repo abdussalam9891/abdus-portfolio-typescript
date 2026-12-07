@@ -35,7 +35,7 @@ export function Toast({ message, variant = "success", onDismiss, duration = 5000
         className={`flex size-8 shrink-0 items-center justify-center rounded-full ${
           variant === "success"
             ? "bg-accent/20 text-accent-bright"
-            : "bg-red-500/15 text-red-500"
+            : "bg-surface-2 text-muted"
         }`}
       >
         <Icon className="size-4" aria-hidden="true" />
