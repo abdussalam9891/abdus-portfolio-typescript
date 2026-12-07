@@ -170,7 +170,7 @@ body::before {
     color: #0a0a0a;
   }
 
-  /* Infinite marquee track — see components/ui/Marquee.tsx. */
+  /* Infinite marquee track — see components/motion/Marquee.tsx. */
   .marquee-track {
     display: flex;
     width: max-content;
