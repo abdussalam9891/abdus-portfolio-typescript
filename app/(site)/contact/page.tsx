@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactBlock } from "@/components/sections/ContactBlock";
+import { Faq } from "@/components/sections/Faq";
 import { RevealText } from "@/components/motion/RevealText";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function ContactPage() {
         </div>
       </header>
       <ContactBlock showHeading={false} />
+      <Faq />
     </main>
   );
 }

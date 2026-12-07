@@ -49,6 +49,7 @@ Visual direction (premium redesign, December 2026): **modelled on imperialmilest
     Services.tsx                → "What I do" + "How it works"
     AboutTeaser.tsx
     ContactBlock.tsx
+    Faq.tsx                     → native <details> accordion + FAQPage JSON-LD on home
   /case-study
     CaseStudyHero.tsx
     CaseStudyContent.tsx
@@ -66,6 +67,7 @@ Visual direction (premium redesign, December 2026): **modelled on imperialmilest
   setup.ts                      → editor/extension list; exports the SetupSection type that gear.ts reuses
   gear.ts                       → hardware list, empty until real kit is supplied; hasGearContent gates the footer link
   privacy.ts                    → privacy policy as typed blocks + PRIVACY_LAST_UPDATED
+  faq.ts                        → FAQ (home + contact). Answers must be true of how Abdus works: no prices, timelines or guarantees — those go in the quote
 /lib
   motion.ts                     → shared Framer Motion variants (fadeUp, stagger, etc.) — define once, reuse everywhere, don't hand-roll variants per component
   reduced-motion.ts              → hook wrapping prefers-reduced-motion

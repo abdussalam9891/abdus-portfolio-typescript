@@ -3,6 +3,7 @@ import { WorkShowcase } from "@/components/sections/WorkShowcase";
 import { Services } from "@/components/sections/Services";
 import { AboutTeaser } from "@/components/sections/AboutTeaser";
 import { ContactBlock } from "@/components/sections/ContactBlock";
+import { Faq } from "@/components/sections/Faq";
 import { Marquee } from "@/components/motion/Marquee";
 import { getFeaturedCaseStudies } from "@/content/case-studies";
 
@@ -19,6 +20,7 @@ export default function HomePage() {
       <WorkShowcase caseStudies={featured} />
       <Services />
       <AboutTeaser />
+      <Faq withSchema />
       <ContactBlock />
     </main>
   );

@@ -12,6 +12,7 @@ const LINKS = [
   // /gear exists but stays out of the footer until content/gear.ts has
   // something in it — no link to an empty page.
   ...(hasGearContent ? [{ href: "/gear", label: "Gear" }] : []),
+  { href: "/#faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },
 ];
