@@ -471,8 +471,7 @@ Notes:
   per `CLAUDE.md`.
 - `/about`, `/setup`, `/gear` and `/privacy` haven't had the full redesign
   pass. Several spots there still use `text-accent-bright` for highlights;
-  those render in ink, so nothing is green. `Badge` (the skill and tool pills)
-  is still uppercase and tracked, which the sentence-case rule discourages.
+  those render in ink, so nothing is green.
 
 ---
 

@@ -49,7 +49,7 @@ export function SetupContent({ sections }: { sections: SetupSection[] }) {
                       <Badge key={item.name} icon={getSkillIcon(item.name)}>
                         {item.name}
                         {item.note && (
-                          <span className="normal-case text-subtle">
+                          <span className="text-subtle">
                             ({item.note})
                           </span>
                         )}

@@ -19,7 +19,7 @@ export function Badge({ icon: Icon, variant = "subtle", children }: BadgeProps) 
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] uppercase tracking-[0.12em] transition-colors duration-300 ${styles}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors duration-300 ${styles}`}
     >
       {Icon && <Icon className="size-3.5 shrink-0" aria-hidden="true" />}
       {children}
