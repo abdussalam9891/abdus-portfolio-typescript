@@ -35,7 +35,7 @@ export function AboutIntro() {
         <div className="flex flex-col items-center">
           <motion.p
             variants={fadeUp}
-            className="text-sm uppercase tracking-widest text-accent-bright/80 mb-6"
+            className="eyebrow mb-6"
           >
             About
           </motion.p>

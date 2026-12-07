@@ -23,7 +23,7 @@ export interface PolicySection {
 }
 
 /** Shown under the page title. Update whenever the sections below change. */
-export const PRIVACY_LAST_UPDATED = "7 December 2026";
+export const PRIVACY_LAST_UPDATED = "8 December 2026";
 
 export const PRIVACY_SECTIONS: PolicySection[] = [
   {
@@ -32,7 +32,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
       {
         kind: "text",
         body:
-          "This policy explains what happens to information when you browse this portfolio, send a message through the contact form, or change a site preference such as the sound toggle. It covers this site only — not the external sites linked from it, including GitHub, LinkedIn, Instagram, X, and the live client projects shown in the work section, each of which has its own policy.",
+          "This policy explains what happens to information when you browse this portfolio or send a message through the contact form. It covers this site only — not the external sites linked from it, including GitHub, LinkedIn, Instagram, X, and the live client projects shown in the work section, each of which has its own policy.",
       },
     ],
   },

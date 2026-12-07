@@ -10,11 +10,11 @@ interface ButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 }
 
 /*
- * The hover sheen, lift, press and glow all live in `.btn-premium` and its
- * variants in app/globals.css — CSS rather than Framer Motion so this stays a
- * server component (it renders in the hero, on every card grid and in both
- * footers, and none of those needed to become client bundles for a hover
- * state). See the "Premium button" block there.
+ * The hover lift and press live in `.btn-premium`, and the solid / hairline
+ * looks in `.btn-primary` / `.btn-ghost`, all in app/globals.css. CSS rather
+ * than Framer Motion so this stays a server component: it renders in the
+ * hero, on case-study pages and in the about teaser, and none of those need
+ * to become client bundles for a hover state.
  */
 const base =
   "btn-premium group/btn inline-flex items-center justify-center rounded-full px-5 py-3 md:px-6 text-sm font-medium";

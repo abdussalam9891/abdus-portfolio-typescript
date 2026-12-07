@@ -29,7 +29,7 @@ export function Toast({ message, variant = "success", onDismiss, duration = 5000
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={reduced ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
       transition={{ duration: reduced ? 0.01 : 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed bottom-6 right-6 z-50 flex max-w-sm items-start gap-3 rounded-2xl border border-line bg-background px-5 py-4 shadow-[0_18px_45px_-15px_rgb(0_0_0/0.9),0_0_30px_-10px_rgb(34_197_94/0.4)]"
+      className="fixed bottom-6 right-6 z-50 flex max-w-sm items-start gap-3 rounded-2xl border border-line bg-background px-5 py-4 shadow-[0_18px_45px_-15px_rgb(0_0_0/0.35)]"
     >
       <span
         className={`flex size-8 shrink-0 items-center justify-center rounded-full ${

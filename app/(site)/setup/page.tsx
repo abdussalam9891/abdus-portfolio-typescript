@@ -14,7 +14,7 @@ export default function SetupPage() {
   return (
     <main className="flex-1">
       <div className="px-6 md:px-10 pt-8 md:pt-10 pb-10 text-center">
-        <p className="text-sm uppercase tracking-widest text-accent-bright/80">
+        <p className="eyebrow">
           Setup
         </p>
         <h1 className="heading-display mt-4 text-5xl md:text-7xl">

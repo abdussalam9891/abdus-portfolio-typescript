@@ -35,7 +35,7 @@ export function DemoCredentials({ email, password, compact = false }: DemoCreden
 
   return (
     <div className="relative z-[2] mx-auto mt-6 w-full max-w-md space-y-2 text-left">
-      <p className="text-center text-[11px] uppercase tracking-widest text-subtle">
+      <p className="text-center text-xs text-subtle">
         Demo account
       </p>
       <CopyField label="Email" value={email} />
@@ -62,7 +62,7 @@ function CopyField({ label, value }: { label: string; value: string }) {
   return (
     <div className="surface-accent flex items-center justify-between gap-3 rounded-xl border px-4 py-3">
       <span className="min-w-0">
-        <span className="block text-[11px] uppercase tracking-widest text-subtle">
+        <span className="block text-xs text-subtle">
           {label}
         </span>
         <code className="block truncate text-sm text-foreground/85 select-all">
