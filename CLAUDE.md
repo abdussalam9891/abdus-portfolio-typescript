@@ -67,6 +67,7 @@ Visual direction (premium redesign, December 2026): **modelled on imperialmilest
   setup.ts                      → editor/extension list; exports the SetupSection type that gear.ts reuses
   gear.ts                       → hardware list, empty until real kit is supplied; hasGearContent gates the footer link
   privacy.ts                    → privacy policy as typed blocks + PRIVACY_LAST_UPDATED
+  quotes.ts                     → quotes FooterQuote rotates through above the footer links
   faq.ts                        → FAQ (home + contact). Answers must be true of how Abdus works: no prices, timelines or guarantees — those go in the quote
 /lib
   motion.ts                     → shared Framer Motion variants (fadeUp, stagger, etc.) — define once, reuse everywhere, don't hand-roll variants per component
@@ -194,7 +195,7 @@ the same spirit as the case studies — data, not JSX scattered through a page.
 - Don't add Gemora as internal/company-branded — Abdus has direct permission from his employer to show it; treat it as a normal case study, not a special/sensitive one
 - Don't invent client testimonials, logos, or metrics not provided in `/content`
 - Don't reach for Three.js/WebGL even if it would look cool — out of scope, agreed with client
-- Don't reintroduce the entry gate, background audio, or decorative quotes — removed in the premium redesign
+- Don't reintroduce the entry gate or background audio — removed in the premium redesign. The rotating quotes came back at Abdus's request (Dec 2026), but only as `FooterQuote` at the top of the footer, listed in `content/quotes.ts`: a slow fade between quotes with no typewriter effect, holding still on the first quote under reduced motion. Don't put quotes back in the hero.
 - Don't show raw browser screenshots with tabs/bookmarks visible — see "Screenshots"
 - Don't seed, fake, or hardcode the visit counter, and don't add analytics, tracking pixels or per-visitor logging — see "Visit counter"
 - Don't change what the site stores or sends without updating `content/privacy.ts` in the same commit

@@ -41,6 +41,16 @@ export const crossFade: Variants = {
 };
 
 /**
+ * The footer's rotating quote (FooterQuote). Every quote sits in the same
+ * grid cell so the block keeps the height of the longest one; only the
+ * active one is "shown".
+ */
+export const quoteSwap: Variants = {
+  hidden: { opacity: 0, y: 8, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.3 } },
+};
+
+/**
  * For chrome that appears and disappears in place — the nav's back button,
  * which is only there off the home page. A short horizontal slide: header
  * controls shouldn't travel the way `fadeUp` does.

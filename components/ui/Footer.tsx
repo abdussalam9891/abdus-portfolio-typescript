@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa6";
+import { FooterQuote } from "@/components/ui/FooterQuote";
 import { ViewCounter } from "@/components/ui/ViewCounter";
 import { CONTACT } from "@/lib/contact";
 import { hasGearContent } from "@/content/gear";
@@ -23,6 +24,8 @@ export function Footer() {
   return (
     <footer className="section-dark mt-auto px-6 md:px-10 pt-20 pb-10">
       <div className="mx-auto max-w-6xl">
+        <FooterQuote />
+
         <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="heading-display text-4xl md:text-5xl">Abdus Salam</p>
