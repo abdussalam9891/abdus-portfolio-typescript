@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Button } from "@/components/ui/Button";
 import { RevealText } from "@/components/motion/RevealText";
+import { RevealMedia } from "@/components/motion/RevealMedia";
 import { SpinBadge } from "@/components/motion/SpinBadge";
 import { useReducedMotion } from "@/lib/reduced-motion";
 import { fadeUp, staggerChildren } from "@/lib/motion";
@@ -71,12 +72,17 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <motion.figure variants={fadeUp} className="relative hidden md:col-span-4 md:block">
+        <figure className="relative hidden md:col-span-4 md:block">
           <SpinBadge
             text="Available for projects · Design · Build · Launch ·"
             className="absolute -left-14 bottom-16 z-10"
           />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-surface-2">
+          <RevealMedia
+            trigger="mount"
+            radius={18}
+            delay={0.25}
+            className="relative aspect-[4/5] rounded-[18px]"
+          >
             <Image
               src="/images/about/abdus-salam.png"
               alt="Portrait of Abdus Salam"
@@ -85,11 +91,11 @@ export function Hero() {
               className="object-cover"
               priority
             />
-          </div>
+          </RevealMedia>
           <figcaption className="mt-3 text-xs text-subtle">
             That&apos;s me. I answer the WhatsApp myself.
           </figcaption>
-        </motion.figure>
+        </figure>
       </div>
     </motion.section>
   );

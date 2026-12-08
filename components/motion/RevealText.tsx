@@ -55,7 +55,7 @@ export function RevealText({
             className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-top"
           >
             <motion.span
-              className={`inline-block ${dim ? "muted" : ""}`}
+              className={`inline-block origin-bottom-left will-change-transform ${dim ? "muted" : ""}`}
               variants={wordReveal}
             >
               {w}

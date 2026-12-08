@@ -38,7 +38,7 @@ Visual direction (premium redesign, December 2026): **modelled on imperialmilest
     /views/route.ts             → GET/POST, the footer's visit total (see "Visit counter")
 /components
   /ui                            → Buttons, badges, nav, generic primitives
-  /motion                       → RevealText, ScrollFillText, Marquee, SpinBadge, CountUp
+  /motion                       → RevealText, RevealMedia, ExpandPanel, ScrollFillText, Marquee, SpinBadge, CountUp
   /ui
     DeviceFrame.tsx             → BrowserFrame / TabletFrame / PhoneFrame around screenshots
   /sections
@@ -102,7 +102,9 @@ Do not invent metrics (traffic numbers, conversion rates) that weren't provided.
 
 Modelled on imperialmilestone.com (GSAP there; Framer Motion here):
 
-1. **Masked word reveals** on display headings (`components/motion/RevealText`) — on load for page titles, on scroll-in for section headings.
+1. **Masked word reveals** on display headings (`components/motion/RevealText`) — on load for page titles, on scroll-in for section headings. Words rise with a slight tilt that straightens as they land, on the long expo `EASE_OUT` from `lib/motion.ts`.
+   **Curtain reveals** on imagery: `RevealMedia` (hero portrait) and `DeviceScene` (project visuals) wipe open from the bottom (`EASE_IN_OUT`) while the contents settle from a 1.18 zoom. Keep the clip-path on a *child* of the element that `whileInView` observes: IntersectionObserver counts an element's own clip-path, so a fully clipped target never enters view.
+   **Expanding panels:** `ExpandPanel` scales the black `.section-dark` panels (Work, About teaser) from 0.93 to full width as they scroll in. It is scrubbed by scroll, never timed.
 2. **Scroll-scrubbed text fill** (`ScrollFillText`) for the About statement — words go from dim to white as you scroll.
 3. **Oversized marquee** (`Marquee`) that drifts and is pushed by scroll. Its words must stay true to /content (kinds of clients).
 4. **Rotating circular badge** (`SpinBadge`) turned by scroll, **count-up numbers** (`CountUp`), **parallax device frames** in `ProjectVisual`.

@@ -60,19 +60,57 @@ export const slideInLeft: Variants = {
 };
 
 /**
+ * The two curves every reveal on the site shares. EASE_OUT is a long expo
+ * tail (fast start, very slow settle), the "agency" feel; EASE_IN_OUT is a
+ * quart in-out for things that wipe across, like the media curtain.
+ */
+export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+export const EASE_IN_OUT = [0.76, 0, 0.24, 1] as const;
+
+/**
  * Masked word reveal for display headings (RevealText): each word sits in an
- * overflow-hidden box and slides up into it — the heading entrance used on
- * imperialmilestone.com, which this site's motion is modelled on.
+ * overflow-hidden box and rises into it with a slight tilt that straightens
+ * as it lands, the heading entrance used on imperialmilestone.com.
  */
 export const wordRevealContainer: Variants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
+  visible: { transition: { staggerChildren: 0.045, delayChildren: 0.05 } },
 };
 
 export const wordReveal: Variants = {
-  hidden: { y: "105%" },
+  hidden: { y: "115%", rotate: 5 },
   visible: {
     y: "0%",
-    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
+    rotate: 0,
+    transition: { duration: 1.15, ease: EASE_OUT },
   },
+};
+
+/**
+ * Curtain reveal for images and device scenes (RevealMedia, DeviceScene):
+ * the frame wipes open from the bottom while its contents settle from a
+ * slight zoom. `custom` is { radius, delay } so the clip keeps the frame's
+ * rounded corners throughout.
+ */
+export interface MediaRevealCustom {
+  radius: number;
+  delay?: number;
+}
+
+export const mediaReveal: Variants = {
+  hidden: ({ radius }: MediaRevealCustom) => ({
+    clipPath: `inset(100% 0% 0% 0% round ${radius}px)`,
+  }),
+  visible: ({ radius, delay = 0 }: MediaRevealCustom) => ({
+    clipPath: `inset(0% 0% 0% 0% round ${radius}px)`,
+    transition: { duration: 1.3, ease: EASE_IN_OUT, delay },
+  }),
+};
+
+export const mediaRevealInner: Variants = {
+  hidden: { scale: 1.18 },
+  visible: ({ delay = 0 }: MediaRevealCustom) => ({
+    scale: 1,
+    transition: { duration: 1.8, ease: EASE_OUT, delay },
+  }),
 };

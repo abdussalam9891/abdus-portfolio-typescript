@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { ProjectVisual } from "@/components/sections/ProjectVisual";
 import { RevealText } from "@/components/motion/RevealText";
+import { ExpandPanel } from "@/components/motion/ExpandPanel";
 import type { CaseStudy } from "@/content/case-studies";
 
 interface WorkShowcaseProps {
@@ -20,7 +21,7 @@ interface WorkShowcaseProps {
  */
 export function WorkShowcase({ caseStudies, showHeader = true }: WorkShowcaseProps) {
   return (
-    <section
+    <ExpandPanel
       id="work"
       className="section-dark mx-2 scroll-mt-20 rounded-[28px] px-6 py-24 md:mx-4 md:rounded-[36px] md:px-10 md:py-32"
     >
@@ -120,7 +121,7 @@ export function WorkShowcase({ caseStudies, showHeader = true }: WorkShowcasePro
           ))}
         </div>
       </div>
-    </section>
+    </ExpandPanel>
   );
 }
 

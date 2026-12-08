@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FiArrowLeft } from "react-icons/fi";
+import { RevealText } from "@/components/motion/RevealText";
 import { useReducedMotion } from "@/lib/reduced-motion";
 import { fadeUp, staggerChildren } from "@/lib/motion";
 import type { CaseStudy } from "@/content/case-studies";
@@ -39,12 +40,12 @@ export function CaseStudyHero({ caseStudy }: { caseStudy: CaseStudy }) {
         <motion.p variants={fadeUp} className="eyebrow mt-6">
           {caseStudy.category.replace(" / ", ", ")}
         </motion.p>
-        <motion.h1
-          variants={fadeUp}
-          className="heading-display mt-4 text-3xl sm:text-5xl md:text-7xl text-balance"
-        >
-          {caseStudy.clientName}
-        </motion.h1>
+        <RevealText
+          as="h1"
+          trigger="mount"
+          text={caseStudy.clientName}
+          className="mt-4 text-3xl sm:text-5xl md:text-7xl text-balance"
+        />
         <motion.p
           variants={fadeUp}
           className="mt-4 text-base sm:text-lg text-muted max-w-2xl text-pretty"
