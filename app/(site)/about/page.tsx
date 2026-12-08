@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 const SKILL_GROUPS = [
   {
     label: "Frontend & full-stack",
-    skills: ["React", "Next.js", "Tailwind CSS", "shadcn/ui", "Supabase"],
+    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Supabase"],
   },
   {
     label: "Backend",
-    skills: ["Node.js", "Express", "MongoDB"],
+    skills: ["Node.js", "Express", "PostgreSQL", "MongoDB"],
   },
   {
     label: "Also worked with",
